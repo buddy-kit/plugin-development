@@ -54,3 +54,16 @@ If the game promotes an item's rarity on selection, keep the offered and acquire
 3. **Analysis.** Show resource trends, encounter changes, build progress and damage sources where supported. Bound results to the cursor. Identify partial rooms. Break graphs across unknown intervals. Label damage observed after a pick as a time interval. Other effects can contribute.
 
 Add cross-run summaries only when enough comparable history exists. Show sample count, filters, patch, kit and difficulty. Separate abandoned and incomplete attempts. Count mirrored runs once. An upgrade common in victories may simply be offered late in successful runs. Do not treat correlation or recommendation acceptance as proof of impact.
+
+## Shared co-op review
+
+**Future design, outside the MVP.** After a co-op run, offer **Review together** for that session. A player selects a room or event and shares a timestamp. A friend can jump to the same moment, compare perspectives and return to their own cursor. Following another person's cursor requires an explicit choice. Keep private notes local. Sharing one moment never implies ongoing access.
+
+Start with these two questions.
+
+- **What happened here?** Show one timeline with a row per player. Identify which recorder observed each event. Match by game, reliable session identity and roster, then align clocks using shared events. Preserve uncertainty across pauses, reconnects and missing intervals. Show disagreement instead of summing two observations of the same damage. Without a trusted match, leave the runs separate.
+- **What did we play together last month?** From the just-finished run, select a consenting friend and open **Last month together**. Use the previous calendar month in the viewer's time zone and count distinct sessions by start time. Group by game and support a drill-down to permitted runs. Distinguish shared sessions from recorded perspectives. Show the observed coverage if history is incomplete.
+
+Use a confirmed person identity independent of machines, nicknames and in-game aliases. A permitted local roster can establish participation without receiving a friend's whole library. A friend link alone cannot establish participation. Local history must remain useful offline. Follow the [sharing boundaries](NETWORKING.md#future-social-history) before sending anything.
+
+**Synthetic acceptance case.** Two friends finish one game. Both record it and one copy also arrives through a paired device. The result is one session, two perspectives and one entry in their monthly total. A different game with the same friend adds one session. A solo run, an unknown player with the same nickname and a run starting exactly at the next month's boundary add none. A friend who declines sharing keeps their recording private.
