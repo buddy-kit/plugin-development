@@ -15,13 +15,13 @@ The default for a new roguelite is a deterministic engine in the plugin, shared 
 | 5 | Adapt to observed play | Recent damage, spending or encounter patterns change a forecast |
 | 6 | Evaluate future options | Compare a pivot, a route or saving resources with taking a reward now |
 
-**Target level 3 for the first build** when the game supports builds. Always enforce known safety, affordability and eligibility constraints. Start with one supported kit and decision. With only post-choice evidence, implement planning and explain the change in history. A player-selected comparison can exercise the advisor, but label it as a preview. Never invent an earlier menu.
+**Advisor levels and [MVP milestones](BOOTSTRAP.md#mvp-milestones) measure different things.** A telemetry prototype can precede scoring. Target level 2 for the Playable MVP and level 3 for the Complete MVP when the game supports builds. Always enforce known safety, affordability and eligibility constraints. Start with one supported kit and decision. With only post-choice evidence, implement planning and explain the change in history. A player-selected comparison can exercise the advisor, but label it as a preview. Never invent an earlier menu.
 
 ## Make a build playable
 
 - Supply two named plans with a compatible starting kit, a one-line objective, ordered goals, alternatives, known conflicts and a fallback. Explain when to use each. Let a player start from either without typing.
-- In the editor, filter by kit, then source or category. Select a goal and show a small set of complementary options immediately. Explain prerequisites and conflicts using the [catalog](GAME_DATA.md). Allow reorder, remove, undo or cancel, save a copy and select it. Generate an editable name. Keep the saved plan separate from acquired items.
-- Persist stable IDs, ordering and a build revision. Show unmet and satisfied goals. Preserve unresolved goals across game updates. Ask before switching an active strategy. See the [handheld walkthrough](UX.md#steam-deck-acceptance-test).
+- For the Complete MVP, add an editor. Filter by kit, then source or category. Select a goal and show a small set of complementary options immediately. Explain prerequisites and conflicts using the [catalog](GAME_DATA.md). Allow reorder, remove, undo or cancel, save a copy and select it. Generate an editable name. Keep the saved plan separate from acquired items.
+- Persist stable IDs, ordering and a build revision for each personal plan. Show unmet and satisfied goals. Preserve unresolved goals across game updates. Ask before switching an active strategy. See the [handheld walkthrough](UX.md#steam-deck-acceptance-test).
 
 ## Evaluate one decision
 

@@ -10,7 +10,7 @@ Build a roguelite companion a player can use from the couch. Choose a build, und
 
 Replace only the title. **Agents given this repository URL** should read [AGENTS.md](AGENTS.md), then work through [Bootstrap](BOOTSTRAP.md) to a tested local package. Resume existing work. No local skill or extra prompt is needed.
 
-For a roguelite, start with one common loadout, two distinct strategies, an editable build and a decision the player can review with a controller. Aim for Steam Deck Gaming Mode from the first build. Use a local offline advisor. Show a short live hint only with timely, visible evidence. When the game exposes only checkpoints, deliver a useful planner and retrospective comparison. Label a fixture-only build as a prototype.
+Follow the [three MVP milestones](BOOTSTRAP.md#mvp-milestones). Prove one observation and replay in a **Prototype**. For a title-only request, deliver a **Playable MVP** with one common loadout, two presets and one decision the player can review with a controller. Stop for the first playtest. The **Complete MVP** adds an editable build and verified personal sync. Aim for Steam Deck Gaming Mode from the first build. Use a local offline advisor. Show a short live hint only with timely, visible evidence. When the game exposes only checkpoints, deliver a useful planner and retrospective comparison. Label a fixture-only build as a prototype.
 
 Try the [seven-event shop example](examples/shop.jsonl) across the [advisor](RECOMMENDATIONS.md#worked-choice-with-a-repeatable-test), [replay](RUN_HISTORY.md#replay-one-shop) and [handheld UI](UX.md#handheld-layout). It is synthetic test data, independent of any game or SDK schema.
 

@@ -8,39 +8,29 @@ Use this checklist for a new Buddy game integration or an unfinished first build
 
 Replace only the title. Read [AGENTS.md](AGENTS.md) at the same revision. Work through the checklist to a runnable, tested local package. Build only the requested game. The example title supplies no assumptions about its mechanics or data sources.
 
-## What counts as a viable first build
+## MVP milestones
 
-**Player journey.** Open Buddy with a controller, pick a strategy, change one priority, play or import a run, then find one meaningful decision in Run History. Understand the recommendation in a glance. Open Compare or Analysis for the reasoning and get back without losing your place.
+For a title-only request, **deliver the Playable MVP and stop for a playtest**. Test the prototype along the way. A request for a prototype or the Complete MVP sets a different stopping point. Existing plugins keep their working features.
 
-| Deliver for a new roguelite | Minimum evidence |
-| --- | --- |
-| One real source and one supported kit | Identify the run and demonstrate a meaningful change from permitted data |
-| An offline planner | Two useful strategies for that kit, a controller-editable copy and a persisted selection that changes a preview |
-| One recurring decision | A legal action and one reason, a counterexample and a case where advice stays silent |
-| Durable Run History | Reopen with the game closed, step to the same event, inspect details and return |
-| Handheld desktop UI | Complete the [controller route](UX.md#steam-deck-acceptance-test) in the host. Record simulated and physical checks separately |
-| Shared personal devices | Discover known peers and verify one authorized replay transfer in isolation when recordings exist |
-| Tested native package | Install the exact ZIP in an isolated profile, verify a useful action and report the first unverified claim |
+| Stage | What the player can do | Evidence to collect before advancing |
+| --- | --- | --- |
+| 1 · Prototype | Open one run, see one meaningful change, close Buddy and find it again | A permitted observation survives a round trip through the parser, storage and viewer. Label synthetic-only work **fixture prototype** until real evidence arrives. |
+| 2 · Playable MVP | Pick between two curated strategies for one starting kit, understand one choice and revisit it with a controller | Install a local native ZIP in isolation. Show a decision that changes between plans, a case where advice stays silent and a recorded outcome. Test with the game closed too. Hand off this package for the first playtest. |
+| 3 · Complete MVP | Edit priorities, save and reopen a personal build, then follow a permitted replay on another device | Repeat stage 2. Verify an edited plan changes a preview, the selection persists offline, and an isolated peer can receive a recording and lose access on revocation. Test the installed package again. |
 
-**Match the promise to the source.** With pre-choice evidence, implement recording and a passive in-game hint. With only checkpoints, compare two states and provide a separately labeled build preview. With no usable data, finish the same path with synthetic inputs and call it a **prototype**. A parser dump, mock screen or discovery handshake alone is insufficient. Report partial delivery when a capability remains blocked.
+**Scope the rest of this checklist to the selected stage.** Start permissions, privacy and collector checks at stage 1. Stage 2 adds the preset planner, controller route, packaging and handoff. Defer editor tasks and personal device checks to stage 3. Use Buddy's existing identity and networking boundaries from the outset. Do not start a parallel service for an early build.
 
-These are product defaults for roguelites. For a game without builds, replace the planner with an equally useful game-specific interaction. Keep a working API-based integration where appropriate. Defer advanced analytics, automated build pivots, Friends, save restoration and continuous remote streaming until justified.
+**Match the promise to the source.** With pre-choice evidence, record the offer and test a passive hint. With only checkpoints, compare two states and provide a separately labeled plan preview. Do not invent the original offer or advice. With no usable data, exercise the remaining path with fixtures, state what prevents a real test and keep the prototype label.
+
+These defaults suit roguelites. For a game without builds, substitute a useful game-specific interaction. Keep established API integrations working. Defer extra kits, advanced analytics, automated pivots, Friends, save restoration and continuous remote streaming until justified.
 
 **Use an independent collector.** Follow the [agent defaults](AGENTS.md#collector-policy-for-agents). Do not install or rely on third-party mod managers, loaders or game modding SDKs. Use the Buddy SDK for the host interface.
 
 **No screen-based telemetry.** Never implement OCR, screen or window recording, screenshot polling, pixel sampling, vision models or capture permissions to read game state. This includes debug prototypes, optional modes and fallbacks. If a field is missing, keep it unknown. Ordinary player screenshots and UI test images stay separate from telemetry.
 
-## Build in playable increments
-
-1. **Read and reopen.** Get one permitted sample into a persistent run. Open it through the real Buddy host with a controller. Check the empty state too.
-2. **Plan and explain.** Add a small verified catalog, two builds and an editable copy. Connect the decision engine to both preview and history. Add the live path when timely observations are available.
-3. **Package and verify.** Test the installed build outside the source tree, including handheld navigation, offline use and isolated personal sync. Return the artifact and evidence.
-
-If scope gets tight, reduce the number of kits, items, charts or supported platforms first. Keep the end-to-end player journey intact for the supported slice. Do not stop at an investigation or a scaffold while implementation and testing are possible.
-
 ## How to use this checklist
 
-Work through implementation and tests in the same task. Keep progress in a per-game copy or task notes, leaving this guide reusable. Record the evidence for each completed item. Mark unsupported or blocked items explicitly. Make reversible decisions and keep going where work is independent. Use the available source checkout, filesystem, native compiler and test tools. If a target is unavailable, complete the portable tests and state which build remains unverified. A local build request alone does not authorize creating a public repo, publishing, deploying or changing a live game installation.
+Implement and test the requested stage in the same task. Reduce coverage before adding features that delay the first playtest. Keep progress in a per-game copy or task notes, leaving this guide reusable. Record the evidence for each completed item. Mark unsupported or blocked items explicitly. Make reversible decisions and keep going where work is independent. Use the available source checkout, filesystem, native compiler and test tools. If a target is unavailable, complete the portable tests and state which build remains unverified. A local build request alone does not authorize creating a public repo, publishing, deploying or changing a live game installation.
 
 ## 1. Identify the game and protect existing work
 
@@ -72,7 +62,7 @@ Use the [telemetry investigation guide](TELEMETRY.md) to choose one player quest
 ### Choose the first build and decision
 
 - [ ] Investigate [game data](GAME_DATA.md) in parallel with live or saved observations. Identify a common starter kit, two different objectives and a recurring choice both care about. Verify effects, costs, conflicts and at least one unavailable option. Record coverage and rights for names, icons and fonts.
-- [ ] Specify the narrowest complete [advisor](RECOMMENDATIONS.md) path. Let the player filter compatible goals, select a preset, browse by source, see related upgrades, reorder priorities, save a copy and reopen it offline. Test the same hand against both strategies. Keep preview state out of the recording.
+- [ ] Specify the narrowest complete [advisor](RECOMMENDATIONS.md) path. In stage 2, let the player choose either preset and see its objective. In stage 3, add filtering, related upgrades, reordering and saving a personal copy offline. Test the same hand against both strategies. Keep preview state out of the recording.
 - [ ] Write the expected outcome for a positive case, a reversal and an abstention before scoring. Adapt [the worked shop](RECOMMENDATIONS.md#worked-choice-with-a-repeatable-test) or use a game-specific equivalent. Choose a real test case for each plan before expanding to more kits.
 
 ## 3. Build the first working path
@@ -127,7 +117,7 @@ Buddy footer and game picker
 - [ ] On Steam Deck, open the desktop plugin inside Buddy in **SteamOS Gaming Mode**. Follow the [controller-only acceptance test](UX.md#steam-deck-acceptance-test), including empty history, custom build editing, nested panels, focus handoff and recovery. No main action may require a mouse, touch or typing. If hardware is unavailable, exercise the same route with simulated input and list the physical checks as outstanding.
 - [ ] Test at the pinned SDK’s minimum, handheld and desktop sizes. Check wrapped labels, missing artwork and content after resizing. A passive HUD must leave game input alone. Verify the HUD and the recording independently.
 
-### [Personal device checks](NETWORKING.md)
+### [Personal device checks](NETWORKING.md) · Stage 3
 
 - [ ] Reuse Buddy’s device identity, names, pairing, transport and networking modes through the pinned SDK. Use a distinct protocol and storage per game. List confirmed devices before the first transfer, even offline. Include peers with existing directional grants and show those permissions accurately. Keep Friends separate.
 - [ ] Pair in game A, then open game B. Test a normal pair and an older confirmed pair missing from the shared index. Both should appear once by stable ID with the same shared nickname unless locally overridden. Show game B sharing as off by default. Pending requests, nicknames and cached files cannot confer trust. Selecting a device must leave every grant unchanged.
@@ -167,7 +157,7 @@ Include the plugin’s release features in the tests if they differ from default
 
 ## 6. Hand off a playable test
 
-Open with **what the player can do now** and the shortest controller path to try it. State the supported kit, choice and fallback. Separate local and remote results. Use the [anonymization checklist](AGENTS.md#anonymize-every-contribution) for shared findings.
+Name the highest demonstrated stage and list any checks still pending. Open with **what the player can do now** and the shortest controller path to try it. State the supported kit, choice and fallback. Separate local and remote results. Use the [anonymization checklist](AGENTS.md#anonymize-every-contribution) for shared findings.
 
 - [ ] Provide the repository and revision, SDK pin, tested OS and game build, local artifact link, checksum and exact launch or import steps. Document supported behavior and repeatable tests in the repository. Keep private captures and research in the game’s private notes.
 - [ ] Report each capability as **live verified**, **verified with recorded data**, **fixture only**, **untested** or **blocked**. State the best working result first. A synthetic demo never counts as game integration.

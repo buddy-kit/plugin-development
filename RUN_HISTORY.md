@@ -7,7 +7,7 @@ A player should be able to close the desktop, keep playing, reopen Buddy and fin
 | Responsibility | Default for a roguelite | Check |
 | --- | --- | --- |
 | Bridge | Observe approved events or checkpoints, maintain the run model, record and optionally present advice | Close the desktop during a run. One writer continues and the game remains usable |
-| Desktop plugin | Read history, follow a live run, edit builds and inspect decisions | Reopen with the game closed and the network disconnected |
+| Desktop plugin | Read history, follow a live run, inspect decisions and edit builds when supported | Reopen with the game closed and the network disconnected |
 | Buddy networking | Pair personal devices and deliver permitted records through the pinned SDK | [Test transfer](NETWORKING.md) to a second isolated profile and revoke access |
 
 These are design defaults. A game with only completed exports can import directly into the same history model. Do not start a second recorder in the viewer or make local history depend on an online service.
