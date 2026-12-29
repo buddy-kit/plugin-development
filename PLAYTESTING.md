@@ -7,12 +7,12 @@ Let the player play normally. A useful monitoring session produces a timeline of
 Use this repeatable test before a supervised session. Run it locally first and repeat on a remote test target when available. It exercises the shipping code path without asking the player to start a run.
 
 1. Unpack the exact [native artifact](RELEASING.md#2-build-the-actual-artifact) outside the source tree. Redirect the host profile, plugin data, game input, caches and device registry to disposable locations. Verify resolved paths before writing. Leave real saves, active plugins and pairing untouched.
-2. Translate [the shop example](examples/shop.jsonl) into the smallest valid fixture for the supported source. Feed it at the adapter boundary using the normal parser. Keep generated saves in a test-only location. If injection starts after parsing, report the bypassed stages. Never add a live override to the shipped collector for this test.
-3. Start with a stale checkpoint and no new events. Expect no phantom live run. Send a partial frame, then a complete current observation matching the checkpoint. Check the writer receives the offer before the purchase. Close the viewer, deliver a repeat and a changed offer on a paused clock, then a different pick, close and final checkpoint.
-4. Reopen the packaged viewer. Verify [the expected stops and balances](RUN_HISTORY.md#replay-one-shop), one recorded acquisition, expired advice and no extra run on restart. Change the eventual pick and repeat from a fresh profile. Compare the earlier decision, including its reason. Confirm the original remains unchanged.
-5. Repeat with the network disabled. For the Complete MVP or an existing sharing feature, follow the recording from a second isolated viewer and [verify consent and delivery](NETWORKING.md). Check the [handheld route](UX.md#steam-deck-acceptance-test) separately. Clean up the temporary profiles.
+2. Translate [the room example](examples/room.jsonl) into the smallest valid fixture for the supported source. Feed it at the adapter boundary using the normal parser. Keep generated saves in a test-only location. If injection starts after parsing, report the bypassed stages. Never add a live override to the shipped collector.
+3. For a live source, start with a stale checkpoint and no new events. Expect no phantom run. Send a partial frame, then a complete current observation. Close the viewer, deliver the room exit and next entry, then repeat the last event. For an importer, import a complete fixture twice.
+4. Reopen offline. Check [the expected stops and health change](RUN_HISTORY.md#replay-a-room), one run and unchanged original bytes. For sparse sources compare two known states. Skip unavailable details and document coverage.
+5. For an advisor, add [the shop example](RUN_HISTORY.md#replay-one-shop). Change the eventual pick and repeat from a fresh profile. Confirm the earlier advice stays identical. For personal sync, [verify consent and delivery](NETWORKING.md) to a second isolated viewer. Check the [handheld route](UX.md#steam-deck-acceptance-test) separately. Clean up the temporary profiles.
 
-For checkpoint-only games, supply two known states and test the observed change. Omit unsupported offer and HUD assertions. A successful simulation leaves actual source availability, live timing and physical controls unverified.
+A successful simulation leaves actual source availability, live timing and physical controls unverified.
 
 ## Before launch
 
@@ -53,7 +53,7 @@ Use a monotonic clock per process for elapsed durations. Record game time for na
 
 ## Check the player's experience
 
-During a supervised session ask for feedback at natural breaks. Can the player identify the suggested choice and reason before acting? Did the HUD cover a price, block input or linger after a reroll? Can they find that exact moment later with a controller? Compare the player's observation, the recorded decision and any later calculation independently. Never infer visibility from an internal renderer event alone.
+At natural breaks, check whether the player can find the last room and explain the change using a controller. For advice, ask if the suggestion arrived before selection. Check whether the HUD covered a price, blocked input or lingered after a reroll. Never infer visibility from an internal renderer event alone.
 
 ## Close the loop
 
