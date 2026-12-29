@@ -22,6 +22,7 @@ Try the [seven-event shop example](examples/shop.jsonl) across the [advisor](REC
 | Fix a regression or migrate the SDK | [Development](DEVELOPMENT.md) | The failing example, fix and compatibility checks |
 | Build an offline item and effect catalog | [Game data](GAME_DATA.md) | Versioned rules, compatible goals and asset fallbacks |
 | Recommend an action | [Recommendations](RECOMMENDATIONS.md) | A playable plan, explained choice and counterexample |
+| Explore portable builds | [Build sharing proposal](BUILD_SHARING.md) | A sample .buddybuild file and common schema |
 | Record and revisit a run | [Run History](RUN_HISTORY.md) | Durable decisions, replay checks and optional analysis |
 | Establish what a field means | [Telemetry](TELEMETRY.md) | A source, timing, counterexample and fallback |
 | Learn from uninterrupted gameplay | [Playtesting](PLAYTESTING.md) | A chronological report and reproducible cases |

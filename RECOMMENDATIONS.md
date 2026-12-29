@@ -23,6 +23,8 @@ The default for a new roguelite is a deterministic engine in the plugin, shared 
 - For the Complete MVP, add an editor. Filter by kit, then source or category. Select a goal and show a small set of complementary options immediately. Explain prerequisites and conflicts using the [catalog](GAME_DATA.md). Allow reorder, remove, undo or cancel, save a copy and select it. Generate an editable name. Keep the saved plan separate from acquired items.
 - Persist stable IDs, ordering and a build revision for each personal plan. Show unmet and satisfied goals. Preserve unresolved goals across game updates. Ask before switching an active strategy. See the [handheld walkthrough](UX.md#steam-deck-acceptance-test).
 
+For file exchange, see the [shared build proposal](BUILD_SHARING.md). Keep imports and exports separate from the first playable test.
+
 ## Evaluate one decision
 
 1. **Freeze the inputs.** Identify run, player, encounter, menu, revision, ordered slots, selected plan revision and known state at the decision. Include the rules version. Read a consistent snapshot. Never use later inventory to reconstruct which actions were possible.

@@ -1,0 +1,11 @@
+{
+  "format": "buddy.build",
+  "version": 1,
+  "plugin": "demo",
+  "build_version": 1,
+  "name": "Guard first",
+  "build": {
+    "kit": "shield",
+    "priorities": ["Guard", "Edge"]
+  }
+}
