@@ -1,6 +1,6 @@
 # Record a run a player can revisit
 
-A player should be able to close the desktop, keep playing, reopen Buddy and find the same decision. Start with one local run, one selectable event and one reliable change. [Design the handheld view](UX.md) against that recording before expanding the statistics.
+A player should be able to close the desktop, keep playing, reopen Buddy and find the same moment. Start with one local run, one selectable event and one reliable change. [Design the handheld view](UX.md) against that recording before expanding the statistics.
 
 ## Decide who owns each step
 
@@ -16,8 +16,16 @@ These are design defaults. A game with only completed exports can import directl
 
 - Establish the game and rules versions, run identity, player, kit, difficulty and starting resources where known. Distinguish a new attempt from a resumed checkpoint. Treat existing saves as context until fresh activity matches or the player explicitly imports them.
 - Use ordered events or sparse snapshots. Preserve sequence even when game time freezes. Scope transient IDs to their room or encounter. Keep each sample's coverage and source. Mark gaps when a reader attaches late, loses events or sees a counter reset.
-- Record meaningful changes in inventory, combat, resources and progression. For decisions preserve ordered slots, effective costs, modifiers, locks, alternatives and the active plan revision. Store the original result, short reason and rule revision if advice was produced. Link a pick to its offer revision separately.
+- Record meaningful changes in inventory, combat, resources and progression. Where decisions exist, preserve ordered slots, effective costs, modifiers, locks, alternatives and the active plan revision if available. Store the original result, short reason and rule revision if advice was produced. Link a pick to its offer revision separately.
 - End on a confirmed outcome. Distinguish quit, interruption, defeat and victory. Read only complete records. Handle an interrupted final write, retry a changed snapshot and tolerate new optional fields. Keep bookmarks local and preserve selection through live-to-archive rollover. Test opening an older archive after upgrading.
+
+### Replay a room
+
+Use [room.jsonl](examples/room.jsonl) for the first history test. This synthetic run needs no item catalog, build, offer or advisor.
+
+1. Select room 2. At entry the player has 80 health. At exit they have 55. Show **30 seconds · −25 health**. Healing and noncombat costs are unknown, so the net change cannot establish damage taken.
+2. Room 3 begins at the same game time as the exit. Step between both events using their sequence. At room 2 entry, hide the future outcome in the cursor view.
+3. Reopen offline and verify the same run and order. Reimport the same source and check it still appears once. Truncate the exit record and verify an incomplete room never gains a fabricated duration or loss.
 
 ### Replay one shop
 
@@ -41,8 +49,8 @@ If the game promotes an item's rarity on selection, keep the offered and acquire
 
 ## Reveal detail on demand
 
-1. **Run summary.** Show the selected kit, outcome or live status, progress and current decision. Let the player step to the next offer without scanning every combat event.
-2. **Decision detail.** Show the offered rows in original order, what Buddy suggested and why, and what the player chose if known. Offer a separate recalculation with another plan. State when the original recommendation was unavailable.
+1. **Run summary.** Show the selected kit, outcome or live status, progress and selected change. Let the player step to the next room or milestone without scanning every combat event.
+2. **Event detail.** Show the state before and after the event. For supported decisions include the offered rows in original order, what Buddy suggested and why, and what the player chose if known. Where advice exists, separate an optional recalculation from the original response.
 3. **Analysis.** Show resource trends, encounter changes, build progress and damage sources where supported. Bound results to the cursor. Identify partial rooms. Break graphs across unknown intervals. Label damage observed after a pick as a time interval. Other effects can contribute.
 
 Add cross-run summaries only when enough comparable history exists. Show sample count, filters, patch, kit and difficulty. Separate abandoned and incomplete attempts. Count mirrored runs once. An upgrade common in victories may simply be offered late in successful runs. Do not treat correlation or recommendation acceptance as proof of impact.

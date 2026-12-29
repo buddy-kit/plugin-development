@@ -4,7 +4,7 @@ A run might tell you that the player holds item 17. To explain the next offer yo
 
 ## Start with one playable loadout
 
-For the [Playable MVP](BOOTSTRAP.md#mvp-milestones), pick a common starting weapon, character or deck and one recurring decision. Trace two different strategies for it, such as a fast attack build and a defensive build. Cover the starting equipment, goals, competing choices, prerequisites and one fallback for each strategy. Expand coverage after the player can use those builds in [the advisor](RECOMMENDATIONS.md) and [Run History](RUN_HISTORY.md).
+For the [Playable MVP](BOOTSTRAP.md#mvp-milestones), resolve only the facts needed for one meaningful replay moment. A room transition or resource change can work without any item catalog. If planning is requested, choose a common starting kit and two strategies. If guidance is requested, verify one decision. Expand each capability after it works in isolation.
 
 | Investigate | Keep in the catalog | Verify against the current run |
 | --- | --- | --- |
@@ -37,4 +37,4 @@ A synthetic relic grants 10% additive damage to direct hits after two frost tags
 
 ## Prove the first slice
 
-Load both strategies offline. Change the UI language and verify IDs and rankings stay stable. Remove artwork, open an old recording without the game installed and load an unknown item. The player should still recognize the run, inspect known choices and see which effect could not be evaluated. Check a changed cost and a higher rank against the actual offer before expanding the catalog.
+Change language and verify stable identities. Remove artwork, open an old recording without the game installed and load an unknown item. The player should still recognize the run and inspect known events. For supported plans or advice, also test offline loading, rankings, a changed cost and a higher rank against a real offer.
