@@ -2,6 +2,18 @@
 
 Let the player play normally. A useful monitoring session produces a timeline of what the collector knew, what arrived late and which observations deserve a regression test. Apply [Telemetry](TELEMETRY.md) to interpret each candidate field.
 
+## Test the packaged recorder without a game
+
+Use this repeatable test before a supervised session. Run it locally first and repeat on a remote test target when available. It exercises the shipping code path without asking the player to start a run.
+
+1. Unpack the exact [native artifact](RELEASING.md#2-build-the-actual-artifact) outside the source tree. Redirect the host profile, plugin data, game input, caches and device registry to disposable locations. Verify resolved paths before writing. Leave real saves, active plugins and pairing untouched.
+2. Translate [the shop example](examples/shop.jsonl) into the smallest valid fixture for the supported source. Feed it at the adapter boundary using the normal parser. Keep generated saves in a test-only location. If injection starts after parsing, report the bypassed stages. Never add a live override to the shipped collector for this test.
+3. Start with a stale checkpoint and no new events. Expect no phantom live run. Send a partial frame, then a complete current observation matching the checkpoint. Check the writer receives the offer before the purchase. Close the viewer, deliver a repeat and a changed offer on a paused clock, then a different pick, close and final checkpoint.
+4. Reopen the packaged viewer. Verify [the expected stops and balances](RUN_HISTORY.md#replay-one-shop), one recorded acquisition, expired advice and no extra run on restart. Change the eventual pick and repeat from a fresh profile. Compare the earlier decision, including its reason. Confirm the original remains unchanged.
+5. Repeat with the network disabled. When sharing is supported, follow the recording from a second isolated viewer and [verify consent and delivery](NETWORKING.md). Check the [handheld route](UX.md#steam-deck-acceptance-test) separately. Clean up the temporary profiles.
+
+For checkpoint-only games, supply two known states and test the observed change. Omit unsupported offer and HUD assertions. A successful simulation leaves actual source availability, live timing and physical controls unverified.
+
 ## Before launch
 
 - [ ] Agree on the game, authorized source and viewer, test window, reporting cadence and stop condition. Pick one primary question such as “Does advice update before a reroll is accepted?” Keep secondary observations opportunistic. Never require the player to risk a run for coverage.
@@ -38,6 +50,10 @@ Use a monotonic clock per process for elapsed durations. Record game time for na
 5. Mark the last useful instant, usually a changed offer or accepted action. Count how many decisions had usable evidence before then. Include misses, sample size, median, slow cases and unknown start times.
 
 **Illustrative timing.** If the first candidate arrives at 100 ms, confirmation at 125 ms and a paired read at 2,000 ms on one reference clock, validation took 25 ms. The interval from confirmation to remote observation was 1,875 ms. Neither observation tells you when the local HUD was visible. A marker first seen minutes after an interaction can support historical matching while being useless for live guidance.
+
+## Check the player's experience
+
+During a supervised session ask for feedback at natural breaks. Can the player identify the suggested choice and reason before acting? Did the HUD cover a price, block input or linger after a reroll? Can they find that exact moment later with a controller? Compare the player's observation, the recorded decision and any later calculation independently. Never infer visibility from an internal renderer event alone.
 
 ## Close the loop
 

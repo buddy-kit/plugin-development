@@ -2,10 +2,45 @@
 
 The first screen should answer “Which run am I looking at, when am I in it and what changed?” Use the [Buddy native UI contract](https://github.com/buddy-kit/buddy/blob/v0.3.0/docs/plugin-ui.md) for the pinned host. The layout below is a recommended starting point. Adapt it to the game's decisions.
 
+## Keep the first view small
+
+Open **Run History** by default. Keep **Builds** and **Settings** one page change away. Add **Statistics** when comparable runs support useful conclusions. Keep the device picker in a predictable place. Use the same names across controllers and window sizes.
+
+| Surface | Immediately visible | Open on demand |
+| --- | --- | --- |
+| Empty history | What Buddy can observe and one useful next action | Source setup, import details and diagnostics |
+| Selected run | Kit, outcome or live status, position and the latest meaningful change | Events, full inventory and room breakdown |
+| Offer | Leading action and one reason, with the accepted choice labeled when known | Compare alternatives, costs, conflicts, uncertainty and calculations |
+| Builds | Active kit, selected strategy and next unmet goal | Filters, substitutions, custom priorities and conflicts |
+| Settings | Selected section, focused setting and current value | Explanation, advanced options and recovery |
+
+A first launch with no game data should still let the player choose a plan or open a clearly separate example. Give waiting, unsupported and disconnected states different messages. Hide empty charts and unsupported controls. Keep the reason for an unavailable expected action close to it.
+
+### Handheld layout
+
+Use the host's available content area after scaling and footer layout. At narrow widths, replace columns with separate panels before reducing text size. Keep the summary, current decision and the way back in view. Let long lists scroll within their panel. Do not depend on hover, horizontal scrolling, precise pointer movement or a touch keyboard for the main path.
+
+```text
+Run History      Builds      Settings           Device
+Runs     Shield · Room 2                         Live
+                  ─────◆──────◆───●────────
+Shop · 100 coins
+Take Edge · slot 3                 Compare
+Same effect as slot 1, costs 30 less.
+Events                             Analysis
+               [Buddy footer and game picker]
+```
+
+This example uses [the synthetic shop](examples/shop.jsonl) as layout data. **Compare** opens the ordered offer at this moment. **Analysis** opens supporting trends and the [recorded and recalculated advice](RUN_HISTORY.md#reveal-detail-on-demand). Back restores the same focused control, selected event and scroll position. A live update cannot dismiss a comparison or move the player to a different decision.
+
+### Let the game inform the appearance
+
+Identify the game's hierarchy for rewards, rarity, costs and danger. Choose a small palette, a legible body face and a distinctive heading treatment. Reserve the strongest accent for the focused action. Distinguish focus, equipped, suggested and taken with text or shapes too. Use [locally resolved art](GAME_DATA.md#make-the-catalog-portable) where allowed. Check small icons at their actual display size, including a transparent or missing asset. Keep the host shell familiar across games.
+
 ## Start with a replay
 
 ```text
-Game    History    Saved games    Settings         Device   Help
+Game    Run History    Builds    Settings         Device   Help
 Library          Hero or team · outcome · source
 Search           Elapsed / total   ──◆──◆───●──◆──────
 Recent runs      Chapter · level · resources      Events
@@ -24,12 +59,14 @@ Recent runs      Chapter · level · resources      Events
 
 | Action | Controller example | Keyboard example | Check |
 | --- | --- | --- | --- |
-| Change page | Triggers | Tab with page focus | Preserve each page's selection |
-| Change settings section | Bumpers | Page Up / Page Down | Keep section tabs visible |
+| Change page | Bumpers | Tab with page focus | Preserve each page's selection |
+| Change run, build or settings section | Triggers | Page Up / Page Down | Keep section tabs visible |
 | Navigate or step | D-pad | Arrow keys | Move once per tap, repeat only intentionally |
 | Open choice or confirm | Primary face button | Enter | A held button cannot confirm the next dialog |
 | Cancel or return | Back button for the active layout | Escape | Restore the launching control |
 | Edit text | Activate field and platform keyboard | Normal text input | Suppress page shortcuts while editing |
+
+Use a real focus path. Map directions to visible neighbors, scroll the focused item into view and skip decorative elements. Where the timeline owns focus, left and right can step events and up and down can jump between offers. Provide a visible route out. Open one panel at a time and let Back dismiss the innermost layer first. A virtual cursor can supplement this path.
 
 Respect host shortcuts and existing game conventions. Prefer one predictable route per action. Keep every action reachable, including rename, forget, help, pairing, picker and recovery from an empty list. Avoid extra focus stops for decorative elements or duplicated shortcut hints. Use visible focus, distinguish selection from hover, and pair icons with accessible names. Display the correct glyph family when available and readable text otherwise.
 
@@ -45,6 +82,20 @@ Focus or a click on a row selects it. Only explicit controls should change a set
 ## Keep the HUD passive
 
 Show the immediate action, object or slot, and one short reason. Wrap a long reason on a new line. Check that it grows away from game controls, stays readable without art and clears on expiry. Distinguish multiple equal choices from one long sentence. Verify reminders across chapter resume and consumption. Avoid covering game menus or duplicating the game's own notifications. A renderer fallback should leave only one live panel.
+
+## Steam Deck acceptance test
+
+Run this route on the **packaged desktop plugin inside Buddy**, independent of the in-game overlay. Use an isolated profile. Target SteamOS Gaming Mode on Steam Deck from the first layout pass. Also test the desktop window. The route should work with the built-in controller alone, with touch, trackpad, mouse and physical keyboard unused.
+
+1. **Enter.** Open Buddy from the handheld's normal Gaming Mode launch path. Use the host game picker to open the plugin. Verify initial focus, readable body text and an unobscured footer at 1280×800. Check the actual content area with increased UI scale. Repeat at a constrained 16:9 size.
+2. **Plan.** From empty history open Builds. Filter by kit, choose a preset, save a copy with a generated name, add a goal from the graphical list, move it and select the build. Confirm a relevant preview changes. Test text editing and cancellation separately with the available on-screen keyboard. Reopen to check persistence.
+3. **Review.** Open a recorded or explicitly labeled sample run. Step across two decisions at the same game time. Inspect alternatives, open Analysis, scroll to the last row and back out. Confirm the selected run, event and focused row survive. While following a live run, seek back, receive another event and explicitly return to live.
+4. **Recover.** Open Settings and the device picker. Browse, cancel and confirm that no values or permissions changed. Open the host menu while holding a direction or confirm. The plugin must stop responding, release held inputs and resume without repeating an action. Check the Steam overlay, suspend and resume, and reconnect a controller where supported. Look for duplicate actions from translated and native inputs.
+5. **Leave.** Return to Buddy's picker, switch games and return. Reopen the plugin offline. With a game running, check separately that returning focus to play causes no in-game input from the viewer and the passive HUD never takes focus.
+
+For each step record the expected state change and observed result. A clipped cost, invisible focus, trapped panel, duplicate press, required external keyboard or inaccessible Back action fails that step. Mark unavailable features explicitly. If a failure belongs to the host, report the smallest reproducer and continue plugin tests.
+
+**State the evidence separately** for automated layout checks, simulated controller input through the host protocol, a physical controller in Desktop Mode and the packaged app in Gaming Mode. A Linux command-line run cannot establish handheld usability. When hardware is unavailable, ship the tested local artifact with this route and the remaining physical checks clearly marked.
 
 ## Verify the actual host path
 

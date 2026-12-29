@@ -20,7 +20,7 @@ Run the [native packaging example](BOOTSTRAP.md#native-packaging-example) from t
 | `aarch64-apple-darwin` | Verify architecture, bundle version, signature status, resource paths, icon padding and user data location |
 | `x86_64-apple-darwin` | Verify the Intel payload and launch independently from the Apple Silicon build |
 
-A viewer-only platform can ship a valid plugin. Document which targets have live collection. For a handheld, transfer the staged package from the build environment and test it without development tools.
+A viewer-only platform can ship a valid plugin. Document which targets have live collection. For a handheld, transfer the exact package from the build environment and test it without development tools. Record the [isolated recorder test](PLAYTESTING.md#test-the-packaged-recorder-without-a-game) and [controller-only Gaming Mode walkthrough](UX.md#steam-deck-acceptance-test) separately. Identify the first inaccessible action and distinguish viewer support from collection and HUD support.
 
 - [ ] Inspect `buddy-plugin-<id>-<version>-<target>.zip`. Require a root `manifest.json`, matching target, safe relative entrypoint, no traversal or symlinks, and preserved executable permissions. Run `--buddy-plugin-info` on the extracted native binary. Check the JSON and successful exit without startup side effects.
 - [ ] Exercise the actual hosted [UI](UX.md), including input, resize, texture updates and exit. Exercise supported recording, [sync](NETWORKING.md), replay and offline paths. Compare an old archive and one new run. Check warnings and test the packaged executable outside the developer checkout.
