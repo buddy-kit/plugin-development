@@ -9,7 +9,7 @@ Open **Run History** by default. Keep **Builds** and **Settings** one page chang
 | Surface | Immediately visible | Open on demand |
 | --- | --- | --- |
 | Empty history | What Buddy can observe and one useful next action | Source setup, import details and diagnostics |
-| Selected run | Kit, outcome or live status, position and the latest meaningful change | Events, full inventory and room breakdown |
+| Selected run | Kit, outcome or live status, position and the selected change | Events, full inventory and room breakdown |
 | Offer | Leading action and one reason, with the accepted choice labeled when known | Compare alternatives, costs, conflicts, uncertainty and calculations |
 | Builds | Active kit, selected strategy and next unmet goal | Filters, substitutions, custom priorities and conflicts |
 | Settings | Selected section, focused setting and current value | Explanation, advanced options and recovery |
@@ -31,7 +31,7 @@ Events                             Analysis
                [Buddy footer and game picker]
 ```
 
-This example uses [the synthetic shop](examples/shop.jsonl) as layout data. **Compare** opens the ordered offer at this moment. **Analysis** opens supporting trends and the [recorded and recalculated advice](RUN_HISTORY.md#reveal-detail-on-demand). Back restores the same focused control, selected event and scroll position. A live update cannot dismiss a comparison or move the player to a different decision.
+This example shows the first offer in [the synthetic shop](examples/shop.jsonl) with the damage plan active. **Compare** opens the ordered offer at this moment. **Analysis** opens supporting trends and the [recorded and recalculated advice](RUN_HISTORY.md#reveal-detail-on-demand). Back restores the same focused control, selected event and scroll position. A live update cannot dismiss a comparison or move the player to a different decision.
 
 ### Let the game inform the appearance
 

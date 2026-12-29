@@ -60,7 +60,7 @@ During a supervised session ask for feedback at natural breaks. Can the player i
 1. Stop the observer at the agreed boundary. Restore only temporary changes made for this test. Allow the writer to finish. Verify the archive can be decoded and any requested save backup exists independently.
 2. Compare the same completed interval on both sides. For byte-preserving replication compare digests over equivalent decoded bytes. For a filtered projection compare permitted identities, ordering and values. Count the original and its mirrors once.
 3. Replay the prefix before a suspected error and the suffix after it. Reduce the case to synthetic events. Keep a negative control and a test for older archives. Re-run the failing example on the proposed build before scheduling more play.
-4. Share a short report. State what worked, the first failure with relative time, what remains unobserved, one change justified by the evidence and the next natural checkpoint. If the symptom lacks a discriminating signal, add one bounded diagnostic with a removal condition.
+4. Share a short [anonymized report](AGENTS.md#anonymize-every-contribution). State what worked, the first failure with relative time, what remains unobserved, one change justified by the evidence and the next natural checkpoint. If the symptom lacks a discriminating signal, add one bounded diagnostic with a removal condition.
 
 ```text
 Question | build | observed interval | gaps

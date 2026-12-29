@@ -24,6 +24,8 @@ Follow a single observation through the adapter, writer, replay reducer, recomme
 
 ## Keep recorded history trustworthy
 
+Use [Run History](RUN_HISTORY.md) for recording ownership, outcome matching and cursor-based analysis. Exercise the [packaged recorder](PLAYTESTING.md#test-the-packaged-recorder-without-a-game) before asking a player for a live session.
+
 - Give each live stream one writer. Treat pre-existing saves as context until new activity matches. Keep explicit imports separate. Handle startup at the title screen, an interrupted last line, stale locks, process loss, hub transitions and a completed run followed by an immediate restart.
 - Match on the strongest available run identity. Check slot, chapter or night, player, elapsed time, loadout and ordered picks. Preserve ambiguous segments separately. A restored checkpoint can create a real alternative path. A timestamp or matching hero alone cannot justify merging.
 - Make new fields optional. Read a recording from before the change, a new one and a truncated one. Distinguish unknown, unavailable and zero. Preserve event order across equal game times. Rebuild derived views without rewriting original bytes.
@@ -31,6 +33,8 @@ Follow a single observation through the adapter, writer, replay reducer, recomme
 - Tie bookmarks and favorites to stable local identity across live and archived files. Keep them out of shared recordings. For save work, test with disposable copies, verify the destination before a write and exercise rollback. A remote viewer should never silently restore a save.
 
 ## Change recommendations deliberately
+
+For balance changes, separate a [catalog correction](GAME_DATA.md) from a change to [advisor policy](RECOMMENDATIONS.md). Hold the other input fixed and replay the same decision to isolate the effect. Compare the earlier and revised answers with the same build and explain which rule changed. Keep alternate game API integrations compatible with their established workflows.
 
 Score only rows visible and eligible at the decision time. Match the current player, build, rank, unlocks, inventory, replacements, resource balance and known discounts. Preserve source order and slot identity through filtering. Treat a free purchase, locked row, unaffordable offer, tie, unknown cost and one remaining exit as different cases. With partial information, explain the known effect or withhold the ranking.
 
@@ -44,4 +48,4 @@ Keep host and plugin changes independently reviewable. Pin the verified revision
 
 ## Finish the work
 
-Run focused checks first, then locked tests and the affected packaged paths. Compare warnings to the baseline. Record the smallest reproduction, versions, before and after results, data compatibility and missing live checks. Update supported behavior and the changelog per repository conventions. Put reusable lessons here, game-specific checks with the plugin and sensitive research in private notes. Follow [Releasing](RELEASING.md) for a requested publication.
+Run focused checks first, then locked tests and the affected packaged paths. Repeat the [handheld route](UX.md#steam-deck-acceptance-test) for navigation, layout or input changes. Compare warnings to the baseline. Record the smallest reproduction, versions, before and after results, data compatibility and missing live checks. Update supported behavior and the changelog per repository conventions. Put reusable lessons here, game-specific checks with the plugin and sensitive research in private notes. Follow [Releasing](RELEASING.md) for a requested publication.

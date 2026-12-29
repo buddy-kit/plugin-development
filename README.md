@@ -1,14 +1,18 @@
 # Buddy plugin development
 
-Build a game companion that can answer one useful question, record what happened and show the same moment again after the game closes.
+Build a roguelite companion a player can use from the couch. Choose a build, understand a decision and revisit it after the game closes. Keep the first view simple and let the player open the evidence when they want it.
 
 **[Start a new plugin](BOOTSTRAP.md)** · **[Work on an existing game](DEVELOPMENT.md)** · **[Monitor a playtest](PLAYTESTING.md)**
 
 ## Give an agent a game title
 
-> Add a Buddy plugin for Curse of the Dead Gods. Read https://github.com/buddy-kit/plugin-development/blob/main/AGENTS.md and follow BOOTSTRAP.md through a tested local package. Use a permitted structured source and tell me what still needs a live check.
+> Let's add a Buddy plugin for Curse of the Dead Gods. Follow the bootstrapping checklist here: https://github.com/buddy-kit/plugin-development
 
-Replace the title with the game you want. If a plugin already exists, resume it. A useful first result might be a single checkpoint comparison. Live recommendations require evidence available before the player acts.
+Replace only the title. **Agents given this repository URL** should read [AGENTS.md](AGENTS.md), then work through [Bootstrap](BOOTSTRAP.md) to a tested local package. Resume existing work. No local skill or extra prompt is needed.
+
+For a roguelite, start with one common loadout, two distinct strategies, an editable build and a decision the player can review with a controller. Aim for Steam Deck Gaming Mode from the first build. Use a local offline advisor. Show a short live hint only with timely, visible evidence. When the game exposes only checkpoints, deliver a useful planner and retrospective comparison. Label a fixture-only build as a prototype.
+
+Try the [seven-event shop example](examples/shop.jsonl) across the [advisor](RECOMMENDATIONS.md#worked-choice-with-a-repeatable-test), [replay](RUN_HISTORY.md#replay-one-shop) and [handheld UI](UX.md#handheld-layout). It is synthetic test data, independent of any game or SDK schema.
 
 ## Find the right guide
 
@@ -16,9 +20,12 @@ Replace the title with the game you want. If a plugin already exists, resume it.
 | --- | --- | --- |
 | Add a game | [Bootstrap](BOOTSTRAP.md) | A tested local ZIP, evidence and one short test |
 | Fix a regression or migrate the SDK | [Development](DEVELOPMENT.md) | The failing example, fix and compatibility checks |
+| Build an offline item and effect catalog | [Game data](GAME_DATA.md) | Versioned rules, compatible goals and asset fallbacks |
+| Recommend an action | [Recommendations](RECOMMENDATIONS.md) | A playable plan, explained choice and counterexample |
+| Record and revisit a run | [Run History](RUN_HISTORY.md) | Durable decisions, replay checks and optional analysis |
 | Establish what a field means | [Telemetry](TELEMETRY.md) | A source, timing, counterexample and fallback |
 | Learn from uninterrupted gameplay | [Playtesting](PLAYTESTING.md) | A chronological report and reproducible cases |
-| Design replay, controls or a HUD | [User experience](UX.md) | A controller path and layout checks |
+| Design replay, controls or a HUD | [User experience](UX.md) | A [controller-only Gaming Mode test](UX.md#steam-deck-acceptance-test) and layout checks |
 | Follow a run on another device | [Networking](NETWORKING.md) | Proof of discovery, consent, transfer and revocation |
 | Package, upgrade or publish | [Releasing](RELEASING.md) | Native artifacts and evidence for each target |
 | Configure an agent | [Agent instructions](AGENTS.md) | A repeatable way to pick up the latest guidance |
@@ -37,4 +44,4 @@ These are **project recommendations and agent defaults**. A **contract** is a re
 
 ## Improve the guides
 
-This repository is the shared source of development practice. Keep versioned protocol details in the SDK and game-specific behavior in the plugin. When a test changes a recommendation, edit the applicable guide and give a reproducible check or counterexample. Keep raw recordings, screenshots, personal identifiers, device inventories and private research outside this repository. Use synthetic values in public examples.
+This repository is the shared source of development practice. Keep versioned protocol details in the SDK and game-specific behavior in the plugin. When a test changes a recommendation, edit the applicable guide and give a reproducible check or counterexample. Keep raw recordings, screenshots, personal identifiers, device inventories and private research outside this repository. Use synthetic values in public examples and follow the [anonymization checklist](AGENTS.md#anonymize-every-contribution).
