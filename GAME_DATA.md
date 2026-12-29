@@ -4,7 +4,7 @@ A run might tell you that the player holds item 17. To explain the next offer yo
 
 ## Start with one playable loadout
 
-Pick a common starting weapon, character or deck and one recurring decision. Trace two different strategies for it, such as a fast attack build and a defensive build. Cover the starting equipment, goals, competing choices, prerequisites and one fallback for each strategy. Expand coverage after the player can use those builds in [the advisor](RECOMMENDATIONS.md) and [Run History](RUN_HISTORY.md).
+For the [Playable MVP](BOOTSTRAP.md#mvp-milestones), pick a common starting weapon, character or deck and one recurring decision. Trace two different strategies for it, such as a fast attack build and a defensive build. Cover the starting equipment, goals, competing choices, prerequisites and one fallback for each strategy. Expand coverage after the player can use those builds in [the advisor](RECOMMENDATIONS.md) and [Run History](RUN_HISTORY.md).
 
 | Investigate | Keep in the catalog | Verify against the current run |
 | --- | --- | --- |
