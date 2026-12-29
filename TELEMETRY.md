@@ -97,6 +97,15 @@ Use the landing sample only when the transition is unambiguous and a later sampl
 
 For a route replay, retain coordinates with their scene, actor slot and roster epoch. Sample moving peers even when the local player stands still. Break paths at teleports, scene changes, loss of identity, invalid coordinates and long gaps. Verify axis orientation and scale using multiple landmarks. Keep generated but unrevealed locations out of live advice.
 
+### Test a replay route without launching the game
+
+Use a synthetic route with a held position, a moving ally, an interior far from the main area and a return to the entrance. Make one marker visible twice, leave another hidden and reuse a player slot after reconnecting.
+
+- Stop just before the first reveal and check that neither the label nor the viewport exposes the future marker. Step one event at a time with the game clock paused.
+- Compare counts for raw samples, unique displayed locations and confirmed visits. A missing marker name may be recovered from an exact, version-compatible resource identifier. A conflicting identifier stays unknown. Repeated display samples cannot prove extra visits.
+- Inspect the main route, the interior and the return at handheld and desktop widths. A distant room must remain reachable without compressing the main route into overlapping labels. Verify the legend without hovering.
+- Keep a local recording with no coordinates in the test set. Other history features must still work. Record which multiplayer checks used fixtures and which had two independent recordings.
+
 ## 5. Verify the recording and its consumers
 
 - Add optional versioned fields and preserve old reads. Store only necessary observations and provenance. Exclude raw addresses, unrelated logs, private paths and account identifiers. Coalesce unchanged heartbeats while retaining changed offers and distinct events. Deduplicate repeated publication windows by event identity within the source and generation.

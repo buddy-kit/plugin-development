@@ -55,6 +55,8 @@ Use a monotonic clock per process for elapsed durations. Record game time for na
 
 At natural breaks, check whether the player can find the last room and explain the change using a controller. For advice, ask if the suggestion arrived before selection. Check whether the HUD covered a price, blocked input or lingered after a reroll. Never infer visibility from an internal renderer event alone.
 
+Before another live test, try [the route replay checks](TELEMETRY.md#test-a-replay-route-without-launching-the-game) or [the two-clock example](RUN_HISTORY.md#test-two-recording-clocks) where applicable. These checks use synthetic data and require no capture permissions.
+
 ## Close the loop
 
 1. Stop the observer at the agreed boundary. Restore only temporary changes made for this test. Allow the writer to finish. Verify the archive can be decoded and any requested save backup exists independently.

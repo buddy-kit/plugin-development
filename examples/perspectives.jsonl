@@ -1,0 +1,9 @@
+{"source":"A","session":"demo","segment":1,"seq":1,"ms":1000,"event":"gate_open","room":2}
+{"source":"A","session":"demo","segment":1,"seq":2,"ms":5100,"event":"health","actor":"second","value":70}
+{"source":"A","session":"demo","segment":1,"seq":3,"ms":11000,"event":"room_exit","room":2}
+{"source":"B","session":"demo","segment":1,"seq":1,"ms":250,"event":"gate_open","room":2}
+{"source":"B","session":"demo","segment":1,"seq":2,"ms":4300,"event":"health","actor":"second","value":75}
+{"source":"B","session":"demo","segment":1,"seq":3,"ms":4450,"event":"health","actor":"second","value":70}
+{"source":"B","session":"demo","segment":1,"seq":4,"ms":10250,"event":"room_exit","room":2}
+{"source":"B","session":"demo","segment":2,"seq":5,"ms":100,"event":"gate_open","room":3}
+{"source":"C","session":"other","segment":1,"seq":1,"ms":250,"event":"gate_open","room":2}

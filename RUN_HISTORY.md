@@ -67,3 +67,14 @@ Start with these two questions.
 Use a confirmed person identity independent of machines, nicknames and in-game aliases. A permitted local roster can establish participation without receiving a friend's whole library. A friend link alone cannot establish participation. Local history must remain useful offline. Follow the [sharing boundaries](NETWORKING.md#future-social-history) before sending anything.
 
 **Synthetic acceptance case.** Two friends finish one game. Both record it and one copy also arrives through a paired device. The result is one session, two perspectives and one entry in their monthly total. A different game with the same friend adds one session. A solo run, an unknown player with the same nickname and a run starting exactly at the next month's boundary add none. A friend who declines sharing keeps their recording private.
+
+### Test two recording clocks
+
+Use [the synthetic perspectives](examples/perspectives.jsonl) to test a proposed viewer offline. Each line is a separate observation. Times are local to the source and segment. For this exercise, assume a trusted game session ID, a verified roster and permission to compare sources A and B. These are fixture assumptions. A common seed, close start times and matching hero choices can help find candidates but cannot establish identity or grant access.
+
+1. Match the gate and exit for room 2. Both put A’s clock **750 ms ahead** of B’s. On A’s timeline, B’s health samples fall at 5,050 and 5,200 ms.
+2. At 5,100 ms on A, display 70 from A and the most recent B observation of 75. B’s sample of 70 is still in the future. Preserve the disagreement and the source of each value. Counting both observations as separate damage would invent a hit.
+3. B’s clock restarts in segment 2. Stop the comparison there until fresh shared events establish alignment. Removing one of the two room anchors should leave the estimate unverified. If offsets differ, measure that spread and narrow the comparison window.
+4. C has an identical opening time and room in another session. Exclude it. A mirrored copy of A adds neither a session nor a perspective. A friend withdrawing access must leave local playback usable.
+
+Compare the overlapping interval before investigating unmatched tails. An idle player, a stopped recorder and a disconnected peer can each leave one perspective shorter. The length difference alone cannot tell you which happened.
