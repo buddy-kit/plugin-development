@@ -4,7 +4,7 @@ The first screen should answer “Which run am I looking at, when am I in it and
 
 ## Keep the first view small
 
-Open **Run History** by default. Keep **Builds** and **Settings** one page change away. Add **Statistics** when comparable runs support useful conclusions. Keep the device picker in a predictable place. Use the same names across controllers and window sizes.
+Open **Run History** by default. Keep **Settings** one page change away. Add **Builds** only with a planner and **Statistics** when comparable runs support useful conclusions. Keep the device picker in a predictable place. Use the same names across controllers and window sizes.
 
 | Surface | Immediately visible | Open on demand |
 | --- | --- | --- |
@@ -14,11 +14,23 @@ Open **Run History** by default. Keep **Builds** and **Settings** one page chang
 | Builds | Active kit, selected strategy and next unmet goal | Filters, substitutions, custom priorities and conflicts |
 | Settings | Selected section, focused setting and current value | Explanation, advanced options and recovery |
 
-A first launch with no game data should still let the player choose a plan or open a clearly separate example. Give waiting, unsupported and disconnected states different messages. Hide empty charts and unsupported controls. Keep the reason for an unavailable expected action close to it.
+A first launch with no game data should explain how to record or import the first run. A separate example can demonstrate history. Give waiting, unsupported and disconnected states different messages. Hide empty charts and unsupported controls. Keep the reason for an unavailable expected action close to it.
 
 ### Handheld layout
 
-Use the host's available content area after scaling and footer layout. At narrow widths, replace columns with separate panels before reducing text size. Keep the summary, current decision and the way back in view. Let long lists scroll within their panel. Do not depend on hover, horizontal scrolling, precise pointer movement or a touch keyboard for the main path.
+Use the host's available content area after scaling and footer layout. At narrow widths, replace columns with separate panels before reducing text size. Keep the summary, selected event and the way back in view. Let long lists scroll within their panel. Do not depend on hover, horizontal scrolling, precise pointer movement or a touch keyboard for the main path.
+
+Start with a history-only view. A single event should stand on its own.
+
+```text
+Run History      Settings                       Device
+Room 2 · Exit                      00:40 / 00:40
+                  ─────◆──────────●
+Health 80 → 55                     Room time 00:30
+Runs                                Events
+```
+
+With a planner and advice, the same space can show a choice.
 
 ```text
 Run History      Builds      Settings           Device
@@ -40,13 +52,13 @@ Identify the game's hierarchy for rewards, rarity, costs and danger. Choose a sm
 ## Start with a replay
 
 ```text
-Game    Run History    Builds    Settings         Device   Help
+Game    Run History              Settings         Device   Help
 Library          Hero or team · outcome · source
 Search           Elapsed / total   ──◆──◆───●──◆──────
 Recent runs      Chapter · level · resources      Events
                  Damage or key metric             04:10  Room
-                 Talents     Objects              04:10  Offer
-                 Offer and recorded advice        04:12  Pick
+                 Room details                     04:10  Enter
+                 Health 80 → 55                   04:40  Exit
 ```
 
 - Keep the selected run and current time visible. Omit unsupported actions. Use a room sequence for checkpoint-only games, a match clock for Dota 2 and chapters for Ravenswatch. Label missing coverage. Avoid interpolating a choice or movement across a gap.
@@ -83,21 +95,23 @@ Focus or a click on a row selects it. Only explicit controls should change a set
 - Show the affected device for remote edits. Apply only changed values to the intended target. Explain a restart only when a specific change requires it. Test grant loss while editing and a slow response after switching devices.
 - Keep host-owned surfaces functional with no custom assets. In Buddy v0.3.0, optional `buddy-theme.css` beside the manifest supplies a restricted `:root` palette. Supply all seven colors as six-digit RGB values. The footer can use an optional background and proportional body size of 11–14 px. Use the SDK example and test invalid or missing values. Ordinary browser CSS layout rules do not apply.
 
-## Keep the HUD passive
+## Keep an optional HUD passive
 
 Show the immediate action, object or slot, and one short reason. Wrap a long reason on a new line. Check that it grows away from game controls, stays readable without art and clears on expiry. Distinguish multiple equal choices from one long sentence. Verify reminders across chapter resume and consumption. Avoid covering game menus or duplicating the game's own notifications. A renderer fallback should leave only one live panel.
 
 ## Steam Deck acceptance test
 
-Match the route to the [MVP milestone](BOOTSTRAP.md#mvp-milestones). For a prototype, open and revisit a recorded change. For the Playable MVP, run all applicable steps with the two presets. For the Complete MVP, include editing and personal device checks. Repeat the relevant steps on existing plugins without requiring unsupported features.
+Match the route to the [MVP milestone](BOOTSTRAP.md#mvp-milestones). For a prototype, open and revisit a recorded change. For the Playable MVP, test local history. For the Complete MVP, repeat after an upgrade and check personal sync where permitted. Exercise optional functionality only when present.
 
 Run this route on the **packaged desktop plugin inside Buddy**, independent of the in-game overlay. Use an isolated profile. Target SteamOS Gaming Mode on Steam Deck from the first layout pass. Also test the desktop window. The route should work with the built-in controller alone, with touch, trackpad, mouse and physical keyboard unused.
 
 1. **Enter.** Open Buddy from the handheld's normal Gaming Mode launch path. Use the host game picker to open the plugin. Verify initial focus, readable body text and an unobscured footer at 1280×800. Check the actual content area with increased UI scale. Repeat at a constrained 16:9 size.
-2. **Plan.** From empty history use a bumper to open Builds. Pick each preset on the same kit and confirm a relevant preview changes. For the Complete MVP, save a copy with a generated name, add a goal from the graphical list, move it and select the build. Test text editing and cancellation separately with the available on-screen keyboard. Reopen to check persistence.
-3. **Review.** Open a recorded or explicitly labeled sample run. Step across two decisions at the same game time. Inspect alternatives, open Analysis, scroll to the last row and back out. Confirm the selected run, event and focused row survive. While following a live run, seek back, receive another event and explicitly return to live.
+2. **Find a run.** From empty history, identify the first action. Open a recorded or labeled sample run. Use the D-pad to select a change and inspect its details. Close the panel and verify focus returns to the same event.
+3. **Review.** Step across two events at the same game time, such as a room exit and the next entry. Scroll to the last row and back out. Confirm the selected run, event and focused row survive. When live following is supported, seek back, receive another event and explicitly return to live.
 4. **Recover.** Use a bumper to reach Settings and a trigger to switch sections. Where supported, open the device picker. Browse, cancel and confirm that no values or permissions changed. Open the host menu while holding a direction or confirm. The plugin must stop responding, release held inputs and resume without repeating an action. Check the Steam overlay, suspend and resume, and reconnect a controller where supported. Look for duplicate actions from translated and native inputs.
 5. **Leave.** Return to Buddy's picker, switch games and return. Reopen the plugin offline. With a game running, check separately that returning focus to play causes no in-game input from the viewer and the passive HUD never takes focus.
+
+For a planner, switch presets on the same kit. If editable, save a copy with a generated name, add and move a goal, reopen and check persistence. For advice, inspect the original choice and return to the same moment.
 
 For each step record the expected state change and observed result. A clipped cost, invisible focus, trapped panel, duplicate press, required external keyboard or inaccessible Back action fails that step. Mark unavailable features explicitly. If a failure belongs to the host, report the smallest reproducer and continue plugin tests.
 
@@ -108,4 +122,4 @@ For each step record the expected state change and observed result. A clipped co
 1. Launch the staged executable through the SDK protocol. Keep stdout reserved for framed messages. Exercise the negotiated `Window`, `SettingsWindow` and opted-in `NetworkWindow` paths. Check the input adapter is called. Legacy render requests may take a different path.
 2. Send focus, resize, a complete page and settings cycle, text entry, held confirm, cancel, device removal and clean exit. Verify the resulting view state and texture updates. In egui, check whether a consumed Tab leaves a pending focus move. Browsing alone must emit no preference writes.
 3. Try 640×480, 720×412, a handheld display and 1400×950. Include long translated labels, missing fonts or art, an empty library and a large party. Measure wrapped text with glyph positions. Keep the active selection visible and provide a route back to a collapsed library. Verify scaled text and keyboard-free entry.
-4. Use a replay where the actual pick differs from the advice. Step from offer to pick to a checkpoint containing the same pick. Verify exactly one change. Test pointer, keyboard and controller separately. Label synthetic input and physical hardware results independently.
+4. Check [room transitions](RUN_HISTORY.md#replay-a-room) with pointer, keyboard and controller. Where advice exists, use a replay where the actual pick differs from the advice. Step from offer to pick to a checkpoint containing the same pick. Verify exactly one change. Test pointer, keyboard and controller separately. Label synthetic input and physical hardware results independently.

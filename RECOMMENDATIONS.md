@@ -15,19 +15,21 @@ The default for a new roguelite is a deterministic engine in the plugin, shared 
 | 5 | Adapt to observed play | Recent damage, spending or encounter patterns change a forecast |
 | 6 | Evaluate future options | Compare a pivot, a route or saving resources with taking a reward now |
 
-**Advisor levels and [MVP milestones](BOOTSTRAP.md#mvp-milestones) measure different things.** A telemetry prototype can precede scoring. Target level 2 for the Playable MVP and level 3 for the Complete MVP when the game supports builds. Always enforce known safety, affordability and eligibility constraints. Start with one supported kit and decision. With only post-choice evidence, implement planning and explain the change in history. A player-selected comparison can exercise the advisor, but label it as a preview. Never invent an earlier menu.
+**Optional capabilities.** [Run History](RUN_HISTORY.md) can reach every [MVP milestone](BOOTSTRAP.md#mvp-milestones) without an advisor or planner. These levels describe capabilities, not a required sequence. For advice alone, begin with a single useful choice and an abstention. For planning alone, compare curated strategies offline. Add editing only when requested. A plan preview cannot establish an earlier menu.
+
+Always enforce known safety, affordability and eligibility constraints. A build-free hint can explain that a purchase leaves too little currency for a known cost. A missing price or uncertain discount should suppress that claim.
 
 ## Make a build playable
 
 - Supply two named plans with a compatible starting kit, a one-line objective, ordered goals, alternatives, known conflicts and a fallback. Explain when to use each. Let a player start from either without typing.
-- For the Complete MVP, add an editor. Filter by kit, then source or category. Select a goal and show a small set of complementary options immediately. Explain prerequisites and conflicts using the [catalog](GAME_DATA.md). Allow reorder, remove, undo or cancel, save a copy and select it. Generate an editable name. Keep the saved plan separate from acquired items.
+- When editing is in scope, filter by kit, then source or category. Select a goal and show a small set of complementary options immediately. Explain prerequisites and conflicts using the [catalog](GAME_DATA.md). Allow reorder, remove, undo or cancel, save a copy and select it. Generate an editable name. Keep the saved plan separate from acquired items.
 - Persist stable IDs, ordering and a build revision for each personal plan. Show unmet and satisfied goals. Preserve unresolved goals across game updates. Ask before switching an active strategy. See the [handheld walkthrough](UX.md#steam-deck-acceptance-test).
 
 For file exchange, see the [shared build proposal](BUILD_SHARING.md). Keep imports and exports separate from the first playable test.
 
 ## Evaluate one decision
 
-1. **Freeze the inputs.** Identify run, player, encounter, menu, revision, ordered slots, selected plan revision and known state at the decision. Include the rules version. Read a consistent snapshot. Never use later inventory to reconstruct which actions were possible.
+1. **Freeze the inputs.** Identify run, player, encounter, menu, revision, ordered slots, selected plan revision if any and known state at the decision. Include the rules version. Read a consistent snapshot. Never use later inventory to reconstruct which actions were possible.
 2. **List available actions.** Include taking, replacing, buying, skipping, selling, rerolling or choosing a route only where applicable. Exclude hidden options. Distinguish unknown price from free, an unusable item from an inactive bonus and a single exit from a real choice.
 3. **Compare outcomes.** Apply each action to a copy. Subtract costs and lost effects, update prerequisites and account for survival, immediate benefit, synergy, future flexibility and remaining resources. Use the player's objective to order tradeoffs. Check lethal payments and invalid swaps before scoring.
 4. **Decide how much to claim.** Return a preferred slot or equally good alternatives, one short reason, supporting evidence and uncertainty. If a missing fact could reverse the ranking, explain the known tradeoff or abstain. A stable display order alone cannot break a tie.

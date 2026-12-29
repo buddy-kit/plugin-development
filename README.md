@@ -1,6 +1,6 @@
 # Buddy plugin development
 
-Build a roguelite companion a player can use from the couch. Choose a build, understand a decision and revisit it after the game closes. Keep the first view simple and let the player open the evidence when they want it.
+Build a roguelite companion a player can use from the couch. **Run History is the core.** Find a run, revisit a moment and understand what changed, even after the game closes.
 
 **[Start a new plugin](BOOTSTRAP.md)** · **[Work on an existing game](DEVELOPMENT.md)** · **[Monitor a playtest](PLAYTESTING.md)**
 
@@ -10,9 +10,11 @@ Build a roguelite companion a player can use from the couch. Choose a build, und
 
 Replace only the title. **Agents given this repository URL** should read [AGENTS.md](AGENTS.md), then work through [Bootstrap](BOOTSTRAP.md) to a tested local package. Resume existing work. No local skill or extra prompt is needed.
 
-Follow the [three MVP milestones](BOOTSTRAP.md#mvp-milestones). Prove one observation and replay in a **Prototype**. For a title-only request, deliver a **Playable MVP** with one common loadout, two presets and one decision the player can review with a controller. Stop for the first playtest. The **Complete MVP** adds an editable build and verified personal sync. Aim for Steam Deck Gaming Mode from the first build. Use a local offline advisor. Show a short live hint only with timely, visible evidence. When the game exposes only checkpoints, deliver a useful planner and retrospective comparison. Label a fixture-only build as a prototype.
+Follow the [three MVP milestones](BOOTSTRAP.md#mvp-milestones). Prove one observation and replay in a **Prototype**. For a title-only request, deliver a **Playable MVP** with a tested local package and controller-friendly Run History. Stop for a playtest. The **Complete MVP** hardens history across interruptions, upgrades and personal devices.
 
-Try the [seven-event shop example](examples/shop.jsonl) across the [advisor](RECOMMENDATIONS.md#worked-choice-with-a-repeatable-test), [replay](RUN_HISTORY.md#replay-one-shop) and [handheld UI](UX.md#handheld-layout). It is synthetic test data, independent of any game or SDK schema.
+Build planning and recommendations are independent options. A game can support either, both or neither. Add them when they help the player. Keep [shared co-op review](RUN_HISTORY.md#shared-co-op-review) as a future direction.
+
+Start with the [checkpoint example](RUN_HISTORY.md#replay-a-room). For games with decisions, try the [shop example](examples/shop.jsonl) across the [advisor](RECOMMENDATIONS.md#worked-choice-with-a-repeatable-test), [replay](RUN_HISTORY.md#replay-one-shop) and [handheld UI](UX.md#handheld-layout). Both fixtures are synthetic and independent of the SDK schema.
 
 ## Find the right guide
 

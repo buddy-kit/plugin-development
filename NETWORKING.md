@@ -50,3 +50,9 @@ Use disposable endpoints with distinct keys, synthetic recordings and separate d
 5. Exercise the supported hosting modes, including a closed desktop, a disconnected peer and service unavailability. Revoke during transfer and reconnect. Verify new data stops, local files remain intact and the other game's grants follow the chosen forget scope.
 
 For failures, report the earliest failed step from identity → discovery → authorization → worker → transfer → validation → indexing → presentation. A healthy local socket only verifies one part of that path.
+
+## Future social history
+
+For [co-op review and monthly history](RUN_HISTORY.md#shared-co-op-review), separate the person's identity from their devices. Treat sharing a specific replay, broadcasting live events, following a cursor and disclosing a cross-game summary as independent permissions. Default to private. A shared review should work with one permitted recording when the other player has none.
+
+Keep game-specific event meanings in the plugin. A future host could group minimal session summaries across games using confirmed participants, source attribution and reliable session identifiers. Compute from permitted local history first. Avoid requesting a friend's full activity log. Exclude unrelated players and sessions. Explain what remains locally after revocation and test that no new remote data arrives. These are design goals, outside the current sync contract.

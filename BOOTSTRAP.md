@@ -15,14 +15,14 @@ For a title-only request, **deliver the Playable MVP and stop for a playtest**. 
 | Stage | What the player can do | Evidence to collect before advancing |
 | --- | --- | --- |
 | 1 · Prototype | Open one run, see one meaningful change, close Buddy and find it again | A permitted observation survives a round trip through the parser, storage and viewer. Label synthetic-only work **fixture prototype** until real evidence arrives. |
-| 2 · Playable MVP | Pick between two curated strategies for one starting kit, understand one choice and revisit it with a controller | Install a local native ZIP in isolation. Show a decision that changes between plans, a case where advice stays silent and a recorded outcome. Test with the game closed too. Hand off this package for the first playtest. |
-| 3 · Complete MVP | Edit priorities, save and reopen a personal build, then follow a permitted replay on another device | Repeat stage 2. Verify an edited plan changes a preview, the selection persists offline, and an isolated peer can receive a recording and lose access on revocation. Test the installed package again. |
+| 2 · Playable MVP | Find a real run, step between meaningful moments with a controller and see what changed | Install a local native ZIP in isolation. Reopen offline with the game closed, verify the same history and test the empty state. Hand off this package for the first playtest. |
+| 3 · Complete MVP | Trust history across restarts, updates and personal devices | Repeat stage 2. Verify interrupted capture or import, duplicate prevention, old archive playback and upgrade. Test one permitted replay transfer and revocation where the source allows personal sync. |
 
-**Scope the rest of this checklist to the selected stage.** Start permissions, privacy and collector checks at stage 1. Stage 2 adds the preset planner, controller route, packaging and handoff. Defer editor tasks and personal device checks to stage 3. Use Buddy's existing identity and networking boundaries from the outset. Do not start a parallel service for an early build.
+**Scope the checklist to the selected stage.** Start permissions, privacy and collector checks at stage 1. Stage 2 adds a controller route, packaging and handoff. Stage 3 adds resilience and personal device checks. Use Buddy's existing identity and networking boundaries from the outset.
 
-**Match the promise to the source.** With pre-choice evidence, record the offer and test a passive hint. With only checkpoints, compare two states and provide a separately labeled plan preview. Do not invent the original offer or advice. With no usable data, exercise the remaining path with fixtures, state what prevents a real test and keep the prototype label.
+**Match the promise to the source.** Show only observed events or changes between known checkpoints. One final snapshot can support a summary. Document the lack of earlier coverage. With synthetic data only, exercise the remaining path, report what prevents a real test and keep the prototype label.
 
-These defaults suit roguelites. For a game without builds, substitute a useful game-specific interaction. Keep established API integrations working. Defer extra kits, advanced analytics, automated pivots, Friends, save restoration and continuous remote streaming until justified.
+**History alone can complete every stage.** Planning, advice and an in-game HUD are separate options. A game can have a plan editor without timely offers, an occasional resource hint without builds, or neither. Skip unsupported features and empty tabs. Preserve working integrations. Defer friend sharing, advanced analytics and save restoration until requested.
 
 **Use an independent collector.** Follow the [agent defaults](AGENTS.md#collector-policy-for-agents). Do not install or rely on third-party mod managers, loaders or game modding SDKs. Use the Buddy SDK for the host interface.
 
@@ -48,40 +48,36 @@ Use the [telemetry investigation guide](TELEMETRY.md) to choose one player quest
 - [ ] Before choosing an adapter, check the current game EULA, official modding rules, platform and multiplayer restrictions, and API or export terms. Record links, scope, revision or date checked and open questions. If permission is unclear, leave that integration out and continue with permitted sources or synthetic fixtures.
 - [ ] Identify the project’s own license and the terms for SDK code, borrowed implementations, dependencies, fonts, icons, extracted assets and datasets. Track source, version, permitted uses, redistribution and required attribution separately. Check private use, syncing to another device, public packages and website demos independently. Keep uncertain material out and use an original or cleared fallback. Flag unresolved licensing decisions for the maintainers before publication.
 
-- [ ] Write one sentence about what the player needs, at which moment, and what inputs would change the answer. Pick a small, measurable goal. For a hypothetical purchase, can the player afford each visible offer, and how would each affect this build?
+- [ ] Identify a moment the player would want to revisit. For example, can they see how much health they had entering a room and how much remained at its end? Verify the two observations before attributing a cause.
 - [ ] Compare permitted structured sources such as native APIs, supported events, logs, exported replays and read-only checkpoints. Prefer the least intrusive one that answers the question. If pre-choice data is unavailable, support retrospective review and explain the limitation.
 - [ ] For each relevant field, record **source · build · when it becomes available · units or ID · uncertainty**. Capture the smallest sample before and after the action, including a changed choice or cancellation if possible. Check what happens during pause and resume.
 - [ ] Choose the strongest path the evidence supports. Continue with the rest of the build even if the player is away.
 
 | Available evidence | What to implement first | What still needs proof |
 | --- | --- | --- |
-| Visible choices before selection | Live recording and a passive hint with a reason | Actual display before the player acts |
+| Visible choices before selection | Preserve the offer and any confirmed outcome in history | Advice timing only if guidance is in scope |
 | Checkpoint, completed event or replay | Import, history and an explanation of what changed | Earlier choices and live latency |
 | No usable sample yet | An isolated sample run through the same parser, viewer and package, clearly marked as a fixture | An exact capture request and a real-data test |
 
-### Choose the first build and decision
+### Choose the first replay moment
 
-- [ ] Investigate [game data](GAME_DATA.md) in parallel with live or saved observations. Identify a common starter kit, two different objectives and a recurring choice both care about. Verify effects, costs, conflicts and at least one unavailable option. Record coverage and rights for names, icons and fonts.
-- [ ] Specify the narrowest complete [advisor](RECOMMENDATIONS.md) path. In stage 2, let the player choose either preset and see its objective. In stage 3, add filtering, related upgrades, reordering and saving a personal copy offline. Test the same hand against both strategies. Keep preview state out of the recording.
-- [ ] Write the expected outcome for a positive case, a reversal and an abstention before scoring. Adapt [the worked shop](RECOMMENDATIONS.md#worked-choice-with-a-repeatable-test) or use a game-specific equivalent. Choose a real test case for each plan before expanding to more kits.
+- [ ] Follow [one room](RUN_HISTORY.md#replay-a-room) or an equivalent event from source to a selectable history entry. Verify the run, actor, order and scope. Check a gap or restart.
+- [ ] Resolve only the [game data](GAME_DATA.md) needed to label this moment. Record coverage and rights for names, icons and fonts.
+- [ ] Only when requested, scope [planning or advice](RECOMMENDATIONS.md) independently. Neither can delay the first history test.
 
 ## 3. Build the first working path
 
 ### Default architecture
 
-For an event-capable roguelite, prefer a standalone Rust engine with a Bridge launched alongside the game. Keep offline scoring and recorded history usable without a network or an open desktop.
+For an event-capable roguelite, prefer a Rust Bridge launched alongside the game. A completed export can use an importer instead.
 
 ```text
-Game source → Bridge → validated run state → offline advisor → passive HUD
-                             │                      │
-                             └────── one writer ────┘
-                                         ↓
-                                   run history → Buddy personal sync
-                                         ↓
-                                hosted desktop plugin
+Bridge or importer → validated observations → one writer → Run History
+                                                            ├─ desktop
+                                                            └─ permitted personal sync
 ```
 
-The desktop edits and persists the selected plan. The Bridge reads that selection and records the plan revision used for each decision. Both use the same rules. The desktop can also follow permitted remote history. For a completed export, feed the same model from an importer and omit the live components. Keep game rules and interpretation in the plugin. Reuse Buddy for hosting, shared identity and transport.
+Recording and review work offline. A live recorder keeps working with the viewer closed. If an advisor exists, feed it validated observations and preserve its original response through the same writer. A delayed or failed advisor must never block recording. Reuse Buddy for hosting, shared identity and transport.
 
 **Buddy v0.3.0 contract.** Verify the manifest, executable discovery and packaging at your pin. Hosted UI, headless networking and game launch are separate opt-ins. This checklist recommends the hosted path for a consistent first build.
 
@@ -91,19 +87,19 @@ The desktop edits and persists the selected plan. The Bridge reads that selectio
 - [ ] Handle duplicate updates, partial writes, stale checkpoints, restarts and a second run. Keep one writer for live capture. A missing or incompatible source must leave the game playable and old history readable. Explain unavailable data briefly.
 - [ ] Follow [Run History](RUN_HISTORY.md) from first event to archive. For a live source verify the Bridge starts with the game, records with the viewer closed and finishes on exit. Test a failed collector without interrupting the game. Verify the supported launch path with the pinned SDK before proposing Steam launch options.
 - [ ] Show the latest run, a meaningful metric or build change, and a selectable timeline event. Reopen persisted history without the game. Keep fixtures separate from real history. For live sources, follow the newest event without moving a manually selected moment.
-- [ ] Implement [the planner and advisor](RECOMMENDATIONS.md#make-a-build-playable) for the chosen kit. Add a deterministic offline rule when evidence allows. Test at least two states that should produce different advice. Respect cost, locks, swaps and ties. Clear stale advice when offers change or disappear. Changing the eventual pick must never change advice recorded before it.
+- [ ] If advice is in scope, test a reversal and an abstention. Expire stale hints and verify later events cannot affect earlier advice. Independently test editing and persistence when a planner is supported.
 
 ## 4. Make it feel like Buddy
 
 ### [Default replay layout](UX.md)
 
 ```text
-Run History     Builds     Settings       Device picker
+Run History                Settings       Device picker
 ─────────────┬─────────────────────────────────────────
 Run library  │ Run title, outcome and current position
              │ Timeline across the full detail width
-             │ Current choice and why │ Events
-             │ Compare · Analysis     │
+             │ Selected change        │ Events
+             │ Details                │
 ─────────────┴─────────────────────────────────────────
 Buddy footer and game picker
 ```
@@ -132,7 +128,7 @@ Buddy footer and game picker
 - [ ] Run locked tests and inspect warnings. Verify a known fixture end to end, then malformed input, equal timestamps, duplicate events, an interrupted write and restart. For a live source measure time from event to visible UI. Label simulated timing separately.
 - [ ] Exercise the built UI process with the SDK’s actual negotiated frame type, a resize, input and clean exit. Verify visible content and a meaningful state change. A successful discovery handshake only proves the host can identify the plugin.
 - [ ] Implement `scripts/build-plugin.py --target … --stage …` and use the pinned SDK packager. Stage the executable, required resources and license notices. Let the packager generate the manifest. Inspect the final ZIP for missing dependencies, private data and accidental game assets.
-- [ ] Run the [packaged recorder exercise](PLAYTESTING.md#test-the-packaged-recorder-without-a-game). Verify a pre-choice, an ignored recommendation, a confirmed outcome and replay where supported. Repeat against permitted real data. Measure live visibility separately.
+- [ ] Run the [packaged recorder exercise](PLAYTESTING.md#test-the-packaged-recorder-without-a-game). Repeat against permitted real data. Measure live visibility separately when supported.
 - [ ] Install or stage the exact native ZIP in a disposable profile. Use the real host when available. Check discovery, open, first-run state, import or capture, history after relaunch and return to the game picker. Confirm other plugins and real data are unchanged. Report which steps were automated and which actually ran on hardware.
 - [ ] Preserve the Plugin Manager ZIP path. Defer public catalog registration, native installers, multi-platform release, save restoration and advanced social features until requested. A local target build can be useful before the full release matrix passes.
 
@@ -157,9 +153,9 @@ Include the plugin’s release features in the tests if they differ from default
 
 ## 6. Hand off a playable test
 
-Name the highest demonstrated stage and list any checks still pending. Open with **what the player can do now** and the shortest controller path to try it. State the supported kit, choice and fallback. Separate local and remote results. Use the [anonymization checklist](AGENTS.md#anonymize-every-contribution) for shared findings.
+Name the highest demonstrated stage and list any checks still pending. Open with **what the player can do now** and the shortest controller path to try it. State the observed change, coverage and fallback. Separate local and remote results. Use the [anonymization checklist](AGENTS.md#anonymize-every-contribution) for shared findings.
 
 - [ ] Provide the repository and revision, SDK pin, tested OS and game build, local artifact link, checksum and exact launch or import steps. Document supported behavior and repeatable tests in the repository. Keep private captures and research in the game’s private notes.
 - [ ] Report each capability as **live verified**, **verified with recorded data**, **fixture only**, **untested** or **blocked**. State the best working result first. A synthetic demo never counts as game integration.
-- [ ] Give one [short next playtest](PLAYTESTING.md) with an expected observation and a failure clue. For example, open an offer, wait before selecting, change it once, choose, then reopen history. Expect the new advice to replace the old and one pick to appear. If only a checkpoint is available, compare two checkpoints and name the change expected instead.
+- [ ] Give one [short next playtest](PLAYTESTING.md) with an expected observation and a failure clue. For example, finish a room, reopen history and verify one change. A duplicated room after restart suggests a resume or identity problem.
 - [ ] On the next request, resume from the first unverified claim. Carry verified cross-game lessons back to the shared guidance and keep game-specific quirks in their own notes.

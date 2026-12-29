@@ -10,7 +10,7 @@ Use the available source, build metadata and authorized recordings. If the runni
 
 ## 1. Define the decision and the deadline
 
-Write a claim with a subject, trigger and deadline. For example, “Can the local player afford the second visible offer before choosing?” A receipt can establish a purchase afterwards. Advice also needs the earlier offer, effective price, eligibility, resources and player identity.
+For history, define the moment, actor and coverage first. Check whether a change is visible by the next checkpoint or only at run end. The [room example](RUN_HISTORY.md#replay-a-room) works without a choice. For live advice, write a claim with a subject, trigger and deadline. For example, “Can the local player afford the second visible offer before choosing?” A receipt can establish a purchase afterwards. Advice also needs the earlier offer, effective price, eligibility, resources and player identity.
 
 - For each required field, record its source, units, clock, scope, identity, earliest availability, reset condition and missing value. Keep zero, false, stale and unknown distinct.
 - Separate a direct observation from a derived result. Record the derivation and a plausible alternative explanation. A field named “active” could mean a component is running even while its value is false.
