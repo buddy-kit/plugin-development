@@ -1,0 +1,7 @@
+{"seq":1,"play_ms":10000,"event":"checkpoint","run":"demo","room":2,"health":[80,100],"revives":0,"coins":100,"plan":"damage"}
+{"seq":2,"play_ms":11000,"event":"offer","menu":"shop","revision":0,"slots":[{"id":"a","item":"Edge","price":90},{"id":"b","item":"Guard","price":40},{"id":"c","item":"Edge","price":60}]}
+{"seq":3,"play_ms":11000,"event":"repeat","menu":"shop","revision":0}
+{"seq":4,"play_ms":11000,"event":"offer","menu":"shop","revision":1,"slots":[{"id":"a","item":"Edge","price":90},{"id":"b","item":"Guard","price":40},{"id":"c","item":"Edge","price":60,"locked":true}]}
+{"seq":5,"play_ms":11000,"event":"purchase","menu":"shop","revision":1,"id":"b","coins":60}
+{"seq":6,"play_ms":11000,"event":"close","menu":"shop","revision":1}
+{"seq":7,"play_ms":12000,"event":"checkpoint","run":"demo","room":2,"coins":60,"held":["Guard"]}

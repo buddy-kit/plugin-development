@@ -70,6 +70,25 @@ Pick the relevant row. Arrange a short before, action and after comparison, plus
 
 For maps, compare placement and live coordinates against known landmarks before drawing positions. One tile may contain several objects. Distinguish the first displayed sample from an observed hidden → displayed transition. Break comparisons across gaps, recycled IDs and chapter changes. Keep unverified signals out of route advice.
 
+### Combat and resource counters
+
+Start with two adjacent readings for one actor and a known interval. Document what changed, when the counter resets and whether it includes pets, environmental hits, triggered effects or overkill. Keep cumulative values separate from session-only samples. A newly attached observer cannot explain earlier hits.
+
+| Synthetic observation | Safe interpretation | Test that could change it |
+| --- | --- | --- |
+| 30 incoming, 8 absorbed, 12 HP remaining before a lethal hit | With absorption first and no other mitigation, 12 HP lost and 10 overkill | Check invulnerability, shields, revival, pure costs and order of application |
+| HP falls from 70 to 60 while healing 5 and paying 3 HP | If these are all effective changes, combat removed 12 HP | Gross healing can include overheal. Unobserved payments invalidate the calculation |
+| Resource cap 100, reserved 30, current 45 | If reservation reduces capacity, show 45 of 70 usable and keep 100 for max-based effects | Verify whether the supplied cap already excludes reservations |
+| A weapon fires once, hits twice and triggers a burst | One use, two direct hits and a separate triggered effect | The weapon total may already include the burst |
+
+Before differencing samples, confirm matching owner, scope and continuity. Treat a decreasing cumulative counter as a possible reset. Preserve fractions until display. Compare a known hit with and without protection and a noncombat payment. With missing inputs show the observed balance or nominal counter only. Use validated eligible damage for [marginal estimates](RECOMMENDATIONS.md#estimate-marginal-benefit).
+
+### Infer a purchase without a receipt
+
+Suppose a shop shows two copies priced at 30 and 80. The player has 100. In the next complete view of the same shop, only the 30 copy remains and the balance is 20. Match the retained stock by instance and effective cost, including duplicate counts. If one item disappeared, the rest agree and the debit uniquely matches within a continuous interval, report **likely purchase · 80**. Preserve the evidence and confidence separately from a confirmed purchase.
+
+Repeat with an intervening reroll, a discount, a free item, another debit or a missing sample. Leave the cause unknown when competing explanations remain. A confirmed receipt can support a free acquisition without a debit. Reconcile a later checkpoint with the same transaction in [Run History](RUN_HISTORY.md).
+
 ### Worked map investigation
 
 Consider a synthetic example based on Ravenswatch. The player lands inside a room 60 world units from the center. A 40-unit radius misses 50 shards acquired in the corridor. The landing balance is 500, the first central balance 550 and the final interior balance 580. The observed net gain is **80**. Counting from the center yields only 30. Exclude pickups after returning outside.

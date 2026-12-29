@@ -1,0 +1,48 @@
+# Record a run a player can revisit
+
+A player should be able to close the desktop, keep playing, reopen Buddy and find the same decision. Start with one local run, one selectable event and one reliable change. [Design the handheld view](UX.md) against that recording before expanding the statistics.
+
+## Decide who owns each step
+
+| Responsibility | Default for a roguelite | Check |
+| --- | --- | --- |
+| Bridge | Observe approved events or checkpoints, maintain the run model, record and optionally present advice | Close the desktop during a run. One writer continues and the game remains usable |
+| Desktop plugin | Read history, follow a live run, edit builds and inspect decisions | Reopen with the game closed and the network disconnected |
+| Buddy networking | Pair personal devices and deliver permitted records through the pinned SDK | [Test transfer](NETWORKING.md) to a second isolated profile and revoke access |
+
+These are design defaults. A game with only completed exports can import directly into the same history model. Do not start a second recorder in the viewer or make local history depend on an online service.
+
+## Keep a small, durable record
+
+- Establish the game and rules versions, run identity, player, kit, difficulty and starting resources where known. Distinguish a new attempt from a resumed checkpoint. Treat existing saves as context until fresh activity matches or the player explicitly imports them.
+- Use ordered events or sparse snapshots. Preserve sequence even when game time freezes. Scope transient IDs to their room or encounter. Keep each sample's coverage and source. Mark gaps when a reader attaches late, loses events or sees a counter reset.
+- Record meaningful changes in inventory, combat, resources and progression. For decisions preserve ordered slots, effective costs, modifiers, locks, alternatives and the active plan revision. Store the original result, short reason and rule revision if advice was produced. Link a pick to its offer revision separately.
+- End on a confirmed outcome. Distinguish quit, interruption, defeat and victory. Read only complete records. Handle an interrupted final write, retry a changed snapshot and tolerate new optional fields. Keep bookmarks local and preserve selection through live-to-archive rollover. Test opening an older archive after upgrading.
+
+### Replay one shop
+
+Use [shop.jsonl](examples/shop.jsonl) as small synthetic input. Map its events into the plugin's own format. It represents one player in a single run and room. Slot numbers are one-based in array order. Each offer replaces the previous hand. A repeat carries the same hand forward. Omitted fields in these partial updates stay unchanged within the example. There is no prescribed Buddy wire format here.
+
+| Sequence | Expected state with the [damage plan](RECOMMENDATIONS.md#worked-choice-with-a-repeatable-test) |
+| --- | --- |
+| 1 | Checkpoint with 100 coins and no active offer |
+| 2–3 | One offer stop. The cheaper Edge in slot 3 leads. The repeat creates no new decision |
+| 4 | Same clock, new revision. Slot 3 is locked. Slot 1 leads |
+| 5 | Confirmed purchase of Guard from slot 2. Balance is 60. Expire the advice |
+| 6–7 | Shop closed. Inventory confirms Guard. Count one purchase and one debit |
+
+At event 4, show the recorded recommendation. In an archived run the player may also ask what they eventually picked. Label that outcome separately. Recalculate from the prefix through event 4 using a different build, then change or delete events 5–7. Neither the original recommendation nor the recalculation at 4 should change. Verify the archive bytes are unchanged after review.
+
+## Link outcomes conservatively
+
+Prefer an explicit decision ID and revision. Otherwise compare run, actor, room, menu kind, previous pick count and ordered identities. Respect swaps, locks and rerolls. A checkpoint between identical samples need not create a new offer. Stop at a changed hand, gap, scene change or conflicting identity. A close can accompany a confirmed pick, but a close alone proves nothing.
+
+If the game promotes an item's rarity on selection, keep the offered and acquired ranks separately. Allow a rank difference only with a verified transformation and an unambiguous match. For two copies with the same name, use instance evidence or leave the selected slot unknown. See [inferred purchases](TELEMETRY.md#infer-a-purchase-without-a-receipt).
+
+## Reveal detail on demand
+
+1. **Run summary.** Show the selected kit, outcome or live status, progress and current decision. Let the player step to the next offer without scanning every combat event.
+2. **Decision detail.** Show the offered rows in original order, what Buddy suggested and why, and what the player chose if known. Offer a separate recalculation with another plan. State when the original recommendation was unavailable.
+3. **Analysis.** Show resource trends, encounter changes, build progress and damage sources where supported. Bound results to the cursor. Identify partial rooms. Break graphs across unknown intervals. Label damage observed after a pick as a time interval. Other effects can contribute.
+
+Add cross-run summaries only when enough comparable history exists. Show sample count, filters, patch, kit and difficulty. Separate abandoned and incomplete attempts. Count mirrored runs once. An upgrade common in victories may simply be offered late in successful runs. Do not treat correlation or recommendation acceptance as proof of impact.
