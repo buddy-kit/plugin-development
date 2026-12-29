@@ -2,7 +2,7 @@
 
 A run might tell you that the player holds item 17. To explain the next offer you also need to know what 17 does, what it replaces and when it works. Build this catalog alongside the [first observation](TELEMETRY.md#1-define-the-decision-and-the-deadline).
 
-## Start with one playable loadout
+## Start with one replay moment
 
 For the [Playable MVP](BOOTSTRAP.md#mvp-milestones), resolve only the facts needed for one meaningful replay moment. A room transition or resource change can work without any item catalog. If planning is requested, choose a common starting kit and two strategies. If guidance is requested, verify one decision. Expand each capability after it works in isolation.
 

@@ -25,7 +25,7 @@ Use [room.jsonl](examples/room.jsonl) for the first history test. This synthetic
 
 1. Select room 2. At entry the player has 80 health. At exit they have 55. Show **30 seconds · −25 health**. Healing and noncombat costs are unknown, so the net change cannot establish damage taken.
 2. Room 3 begins at the same game time as the exit. Step between both events using their sequence. At room 2 entry, hide the future outcome in the cursor view.
-3. Reopen offline and verify the same run and order. Reimport the same source and check it still appears once. Truncate the exit record and verify an incomplete room never gains a fabricated duration or loss.
+3. Reopen offline and verify the same run and order. Reimport the same source and check it still appears once. In a separate stream, stop halfway through writing the exit record and verify an incomplete room never gains a fabricated duration or loss.
 
 ### Replay one shop
 

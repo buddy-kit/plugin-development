@@ -16,7 +16,7 @@ A successful simulation leaves actual source availability, live timing and physi
 
 ## Before launch
 
-- [ ] Agree on the game, authorized source and viewer, test window, reporting cadence and stop condition. Pick one primary question such as “Does advice update before a reroll is accepted?” Keep secondary observations opportunistic. Never require the player to risk a run for coverage.
+- [ ] Agree on the game, authorized source and viewer, test window, reporting cadence and stop condition. Pick one primary question such as “Does the room exit survive a restart?” Keep secondary observations opportunistic. Never require the player to risk a run for coverage.
 - [ ] Confirm the installed and running versions. Check the game build, active plugin, recorder owner, file or stream identity, source capabilities and viewer. Preserve saves, settings, pairings and other sessions. Avoid upgrades or restarts during the run.
 - [ ] Record a baseline at the hub or first safe moment. Note the last complete event, chapter, run identity, clock and state already visible at attachment. Mark earlier history unknown unless independently verified. An existing checkpoint may be from yesterday.
 - [ ] Choose the least intrusive authorized read path. Locally, follow the writer's complete records. Remotely, prefer the existing paired viewer. If permitted, compare a read-only source tail to the viewer to isolate transport delay. Keep raw evidence private and bound polling, storage and duration.
@@ -44,7 +44,7 @@ Prioritize perishable evidence. If an unknown encounter appears, record the chap
 Use a monotonic clock per process for elapsed durations. Record game time for navigation, event sequence for ordering and wall time only for correlation. Estimate clock offset and uncertainty before comparing machines. A paused game clock can give every action the same timestamp. A polling interval bounds the observation precision.
 
 1. Mark the first independent evidence of the interaction, if available.
-2. Mark the first candidate, validation, persisted event and published recommendation separately.
+2. Mark the first candidate, validation and persisted event separately. Include published advice only when present.
 3. Mark local presentation if instrumented. A frame queued for display proves less than player confirmation.
 4. Mark arrival at the paired cache and the viewer's next refresh independently.
 5. Mark the last useful instant, usually a changed offer or accepted action. Count how many decisions had usable evidence before then. Include misses, sample size, median, slow cases and unknown start times.

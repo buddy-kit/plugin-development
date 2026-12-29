@@ -95,7 +95,7 @@ Focus or a click on a row selects it. Only explicit controls should change a set
 - Show the affected device for remote edits. Apply only changed values to the intended target. Explain a restart only when a specific change requires it. Test grant loss while editing and a slow response after switching devices.
 - Keep host-owned surfaces functional with no custom assets. In Buddy v0.3.0, optional `buddy-theme.css` beside the manifest supplies a restricted `:root` palette. Supply all seven colors as six-digit RGB values. The footer can use an optional background and proportional body size of 11–14 px. Use the SDK example and test invalid or missing values. Ordinary browser CSS layout rules do not apply.
 
-## Keep the HUD passive
+## Keep an optional HUD passive
 
 Show the immediate action, object or slot, and one short reason. Wrap a long reason on a new line. Check that it grows away from game controls, stays readable without art and clears on expiry. Distinguish multiple equal choices from one long sentence. Verify reminders across chapter resume and consumption. Avoid covering game menus or duplicating the game's own notifications. A renderer fallback should leave only one live panel.
 
