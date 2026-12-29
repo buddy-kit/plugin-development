@@ -57,10 +57,14 @@ Recent runs      Chapter · level · resources      Events
 
 ## Make input predictable
 
+Use **bumpers for pages** and **triggers for the current page** across Buddy roguelites. Bumpers are L1/R1, LB/RB or L/R. Triggers are L2/R2, LT/RT or ZL/ZR. Keep the action consistent across controller families, help text, fallback labels and button art.
+
+In Settings the triggers switch sections. In Hades II history they browse runs. Ravenswatch uses them for the device picker while the D-pad browses runs and events. Keep the page action global within the plugin when no dialog owns input. Never carry a simultaneous trigger press or confirm into the new page. Check hold, release, simultaneous presses and focus changes. Preserve keyboard equivalents.
+
 | Action | Controller example | Keyboard example | Check |
 | --- | --- | --- | --- |
 | Change page | Bumpers | Tab with page focus | Preserve each page's selection |
-| Change run, build or settings section | Triggers | Page Up / Page Down | Keep section tabs visible |
+| Navigate within a page | Triggers | Page Up / Page Down | Show the current action in Help |
 | Navigate or step | D-pad | Arrow keys | Move once per tap, repeat only intentionally |
 | Open choice or confirm | Primary face button | Enter | A held button cannot confirm the next dialog |
 | Cancel or return | Back button for the active layout | Escape | Restore the launching control |
@@ -85,12 +89,14 @@ Show the immediate action, object or slot, and one short reason. Wrap a long rea
 
 ## Steam Deck acceptance test
 
+Match the route to the [MVP milestone](BOOTSTRAP.md#mvp-milestones). For a prototype, open and revisit a recorded change. For the Playable MVP, run all applicable steps with the two presets. For the Complete MVP, include editing and personal device checks. Repeat the relevant steps on existing plugins without requiring unsupported features.
+
 Run this route on the **packaged desktop plugin inside Buddy**, independent of the in-game overlay. Use an isolated profile. Target SteamOS Gaming Mode on Steam Deck from the first layout pass. Also test the desktop window. The route should work with the built-in controller alone, with touch, trackpad, mouse and physical keyboard unused.
 
 1. **Enter.** Open Buddy from the handheld's normal Gaming Mode launch path. Use the host game picker to open the plugin. Verify initial focus, readable body text and an unobscured footer at 1280×800. Check the actual content area with increased UI scale. Repeat at a constrained 16:9 size.
-2. **Plan.** From empty history open Builds. Filter by kit, choose a preset, save a copy with a generated name, add a goal from the graphical list, move it and select the build. Confirm a relevant preview changes. Test text editing and cancellation separately with the available on-screen keyboard. Reopen to check persistence.
+2. **Plan.** From empty history use a bumper to open Builds. Pick each preset on the same kit and confirm a relevant preview changes. For the Complete MVP, save a copy with a generated name, add a goal from the graphical list, move it and select the build. Test text editing and cancellation separately with the available on-screen keyboard. Reopen to check persistence.
 3. **Review.** Open a recorded or explicitly labeled sample run. Step across two decisions at the same game time. Inspect alternatives, open Analysis, scroll to the last row and back out. Confirm the selected run, event and focused row survive. While following a live run, seek back, receive another event and explicitly return to live.
-4. **Recover.** Open Settings and the device picker. Browse, cancel and confirm that no values or permissions changed. Open the host menu while holding a direction or confirm. The plugin must stop responding, release held inputs and resume without repeating an action. Check the Steam overlay, suspend and resume, and reconnect a controller where supported. Look for duplicate actions from translated and native inputs.
+4. **Recover.** Use a bumper to reach Settings and a trigger to switch sections. Where supported, open the device picker. Browse, cancel and confirm that no values or permissions changed. Open the host menu while holding a direction or confirm. The plugin must stop responding, release held inputs and resume without repeating an action. Check the Steam overlay, suspend and resume, and reconnect a controller where supported. Look for duplicate actions from translated and native inputs.
 5. **Leave.** Return to Buddy's picker, switch games and return. Reopen the plugin offline. With a game running, check separately that returning focus to play causes no in-game input from the viewer and the passive HUD never takes focus.
 
 For each step record the expected state change and observed result. A clipped cost, invisible focus, trapped panel, duplicate press, required external keyboard or inaccessible Back action fails that step. Mark unavailable features explicitly. If a failure belongs to the host, report the smallest reproducer and continue plugin tests.
