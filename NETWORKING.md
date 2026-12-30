@@ -1,6 +1,6 @@
 # Use Buddy networking across games
 
-A player who paired two devices in one game should recognize both in the next. The second game still needs its own sharing decisions. Start with the [Buddy sync contract](https://github.com/buddy-kit/buddy/blob/v0.3.0/docs/plugin-sync.md) and check the exact SDK revision built into each process.
+A player who paired two devices in one game should recognize both in the next. The second game still needs its own sharing decisions. Start with the [Buddy sync contract](https://github.com/buddy-kit/buddy/blob/v0.4.0/docs/plugin-sync.md) and check the exact SDK revision built into each process.
 
 ## Separate identity from access
 
@@ -23,7 +23,7 @@ Use a stable endpoint ID internally and an announced short name or local alias i
 
 ## Choose one networking owner
 
-In Buddy v0.3.0, opting into shared settings and hosted networking uses `shared_settings` and `network_host_v1` in `buddy-window.json`. The desktop owns the mode chooser. A plugin can request it through `open_network(ctx)`. Respect disabled, embedded and service modes. Check availability on the target. An installed service may still be stopped.
+In Buddy v0.4.0, opting into shared settings and hosted networking uses `shared_settings` and `network_host_v1` in `buddy-window.json`. The desktop owns the mode chooser. A plugin can request it through `open_network(ctx)`. Respect disabled, embedded and service modes. Check availability on the target. An installed service may still be stopped.
 
 - With `BUDDY_NETWORK_HOST=1`, handle `NetworkWindow` and use `buddy_net::local::Client` in the game's private control directory. Avoid starting another listener. The headless `--buddy-network-v1` path runs `buddy_net::local::adapter` with that directory and the same replica. Reserve stdin for owner lifetime and stdout for health. Keep local control secrets private.
 - The separate `bridge_v1` opt-in forwards `buddy --bridge --game ID -- ...` to the active plugin's `play -- ...`. Verify game launch, recording, networking and UI independently. Test watching a run remotely with the source desktop closed when service mode is supported.
@@ -56,3 +56,10 @@ For failures, report the earliest failed step from identity → discovery → au
 For [co-op review and monthly history](RUN_HISTORY.md#shared-co-op-review), separate the person's identity from their devices. Treat sharing a specific replay, broadcasting live events, following a cursor and disclosing a cross-game summary as independent permissions. Default to private. A shared review should work with one permitted recording when the other player has none.
 
 Keep game-specific event meanings in the plugin. A future host could group minimal session summaries across games using confirmed participants, source attribution and reliable session identifiers. Compute from permitted local history first. Avoid requesting a friend's full activity log. Exclude unrelated players and sessions. Explain what remains locally after revocation and test that no new remote data arrives. These are design goals, outside the current sync contract.
+
+
+## Social and history in Buddy 0.4
+
+Route a clicked notification to a currently confirmed friend ID. Never infer identity from a name or portrait. Buddy can share a 32×32 portrait from the controlling device’s Steam cache even when Steam name sync is off. Check local overrides, missing art, removal and offline peers. Rust fixtures constructing `buddy_net::social::Friend` can use `..Default::default()` for unused fields.
+
+For plugins opting into shared retention, test an offline device marking a run as a favorite before another device requests cleanup. Wait for favorites to converge before pruning. Only a confirmed deletion on the recording device should remove a matching cached copy. Warn about permanent deletion before changing limits. Test with disposable recordings.

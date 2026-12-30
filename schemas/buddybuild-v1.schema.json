@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Buddy shared build v1 (proposal)",
+  "title": "Buddy shared build v1",
   "type": "object",
   "additionalProperties": false,
   "required": ["format", "version", "plugin", "build_version", "name", "build"],
