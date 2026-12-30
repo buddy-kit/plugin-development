@@ -79,10 +79,10 @@ Bridge or importer → validated observations → one writer → Run History
 
 Recording and review work offline. A live recorder keeps working with the viewer closed. If an advisor exists, feed it validated observations and preserve its original response through the same writer. A delayed or failed advisor must never block recording. Reuse Buddy for hosting, shared identity and transport.
 
-**Buddy v0.3.0 contract.** Verify the manifest, executable discovery and packaging at your pin. Hosted UI, headless networking and game launch are separate opt-ins. This checklist recommends the hosted path for a consistent first build.
+**Buddy v0.4.0 contract.** Verify the manifest, executable discovery and packaging at your pin. Hosted UI, headless networking and game launch are separate opt-ins. This checklist recommends the hosted path for a consistent first build.
 
 - [ ] Register the ID, name, independent SemVer, plugin API, description, author, HTTPS homepage and target entrypoints in `plugin.json`. Match Cargo metadata and lock dependencies. Verify process names before adding `game_processes`. Host auto-open and launching a recorder are separate behaviors.
-- [ ] Use the [pinned Buddy plugin API](https://github.com/buddy-kit/buddy/blob/v0.3.0/docs/plugin-development.md). Implement a side-effect-free `--buddy-plugin-info` returning one JSON object with `id`, `version` and `api`. Implement `--buddy-plugin-ui` using SDK framing, with logs on stderr. Supply `buddy-window.json` for native hosted views. Enable settings, networking or Bridge flags only for implemented contracts.
+- [ ] Use the [pinned Buddy plugin API](https://github.com/buddy-kit/buddy/blob/v0.4.0/docs/plugin-development.md). Implement a side-effect-free `--buddy-plugin-info` returning one JSON object with `id`, `version` and `api`. Implement `--buddy-plugin-ui` using SDK framing, with logs on stderr. Supply `buddy-window.json` for native hosted views. Enable settings, networking or Bridge flags only for implemented contracts.
 - [ ] Keep acquisition separate from interpretation. Feed a bounded, versioned stream into one run model used by history, analysis and any live view. Store origin, run identity, sequence, game time and known build. Preserve unknown values and distinguish observations from inferences. Use native writable data paths.
 - [ ] Handle duplicate updates, partial writes, stale checkpoints, restarts and a second run. Keep one writer for live capture. A missing or incompatible source must leave the game playable and old history readable. Explain unavailable data briefly.
 - [ ] Follow [Run History](RUN_HISTORY.md) from first event to archive. For a live source verify the Bridge starts with the game, records with the viewer closed and finishes on exit. Test a failed collector without interrupting the game. Verify the supported launch path with the pinned SDK before proposing Steam launch options.
@@ -136,7 +136,7 @@ Buddy footer and game picker
 
 See [Releasing](RELEASING.md) for staging checks and upgrade tests.
 
-With [Buddy v0.3.0](https://github.com/buddy-kit/buddy/blob/v0.3.0/docs/Plugin-Releases.md) and Python 3.12, run from the plugin root in an isolated test environment. Set `OUTPUT` to a new artifact directory. Check the command against the selected SDK on later versions.
+With [Buddy v0.4.0](https://github.com/buddy-kit/buddy/blob/v0.4.0/docs/Plugin-Releases.md) and Python 3.12, run from the plugin root in an isolated test environment. Set `OUTPUT` to a new artifact directory. Check the command against the selected SDK on later versions.
 
 ```bash
 set -euo pipefail
@@ -149,7 +149,7 @@ python3.12 -B ../Buddy/scripts/plugin_release.py build \
   --build-script scripts/build-plugin.py --output "$OUTPUT"
 ```
 
-Include the plugin’s release features in the tests if they differ from defaults. Check that the selected target is in the manifest and that the build script expects the same sibling directory name. On Buddy v0.3.0 the host uses API 1. Its public release workflow needs all four native ZIPs, even if some platforms support only viewing.
+Include the plugin’s release features in the tests if they differ from defaults. Check that the selected target is in the manifest and that the build script expects the same sibling directory name. On Buddy v0.4.0 the host uses API 1. Its public release workflow needs all four native ZIPs, even if some platforms support only viewing.
 
 ## 6. Hand off a playable test
 

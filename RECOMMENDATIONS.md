@@ -25,7 +25,7 @@ Always enforce known safety, affordability and eligibility constraints. A build-
 - When editing is in scope, filter by kit, then source or category. Select a goal and show a small set of complementary options immediately. Explain prerequisites and conflicts using the [catalog](GAME_DATA.md). Allow reorder, remove, undo or cancel, save a copy and select it. Generate an editable name. Keep the saved plan separate from acquired items.
 - Persist stable IDs, ordering and a build revision for each personal plan. Show unmet and satisfied goals. Preserve unresolved goals across game updates. Ask before switching an active strategy. See the [handheld walkthrough](UX.md#steam-deck-acceptance-test).
 
-For file exchange, see the [shared build proposal](BUILD_SHARING.md). Keep imports and exports separate from the first playable test.
+For file exchange, see the [build sharing guide](BUILD_SHARING.md). Keep imports and exports separate from the first playable test.
 
 ## Evaluate one decision
 

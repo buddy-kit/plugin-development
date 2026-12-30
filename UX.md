@@ -1,6 +1,6 @@
 # Design for review with a controller
 
-The first screen should answer “Which run am I looking at, when am I in it and what changed?” Use the [Buddy native UI contract](https://github.com/buddy-kit/buddy/blob/v0.3.0/docs/plugin-ui.md) for the pinned host. The layout below is a recommended starting point. Adapt it to the game's decisions.
+The first screen should answer “Which run am I looking at, when am I in it and what changed?” Use the [Buddy native UI contract](https://github.com/buddy-kit/buddy/blob/v0.4.0/docs/plugin-ui.md) for the pinned host. The layout below is a recommended starting point. Adapt it to the game's decisions.
 
 ## Keep the first view small
 
@@ -88,12 +88,30 @@ Respect host shortcuts and existing game conventions. Prefer one predictable rou
 
 Focus or a click on a row selects it. Only explicit controls should change a setting. For a finite list, open all choices with the saved value marked, preview the focused choice and commit on confirmation. Cancel restores the old value. Preserve older custom values until an explicit change. For destructive actions show the target and consequence before confirmation.
 
+## Hand control to Buddy Social
+
+In Buddy 0.4 the same button can have a different job once the host takes focus. Keep the plugin selection and scroll offset. Stop handling input until the host returns focus and the player releases held buttons.
+
+| Where | Controller | Keyboard or mouse |
+| --- | --- | --- |
+| Open Social | Options, Menu or + | F7 or click Social |
+| Social or Plugins | Bumpers change section | Click the footer entry |
+| Friends or Devices | Triggers change tab, D-pad moves within the list | Page Up / Page Down or click a tab |
+| Social settings from a list | West face button (Square, X on Xbox, Y on Switch) | F8 or the gear |
+| Help in the host | R3 | F1 |
+| Back | East face button | Escape or Back |
+
+- Keep one visible highlight. Moving the pointer takes over from controller focus. With keyboard and mouse, keep version text on the right and leave the footer height unchanged. Use the host’s available rectangle instead of reserving a second footer.
+- Use the [Social theme and prompt contract](https://github.com/buddy-kit/buddy/blob/v0.4.0/docs/plugin-ui.md#optional-social-prompts). Check keyboard, PS4, PS5, Xbox and Switch mappings, including triggers, menu and stick clicks. Try late and missing glyphs. Supply a clean, licensed `buddy-icon.png`. Buddy adds its own Grimoire badge.
+- For a sharing plugin, open a finished run, choose the payload and confirm the named recipient. Cancel once before sending to a test friend. Try a short and overflowing [build](BUILD_SHARING.md), a replay with missing artwork and an unavailable viewer. Back should restore the selected chat message. Switching to mouse input should preserve the draft.
+- Test long rosters and chat histories at both ends of the list. Switch input while a code loads and while a confirmation is open. Keep the focused row visible. Confirm that one button press cannot both open and accept an action.
+
 ## Settings and status
 
-- Use the host's shared settings components where supported. Separate General, Connections and game-specific settings. Keep the row layout visible while values load. Disable unavailable actions with a reason. Keep descriptive help near the selected row and shortcut lists in Help.
+- Use the host's shared settings components where supported. Leave shared preferences and connections to Buddy. Open game settings directly when there is only one section. Mark edits that require a game restart. Keep the row layout visible while values load. Disable unavailable actions with a reason. Keep descriptive help near the selected row and shortcut lists in Help.
 - Align labels, values, fields and actions. Size pairing fields to the actual code and names to available space. Show online, offline and pending states with text as well as color. Use the same state in the device selector and details. Distinguish a friend from a personal device using [Networking](NETWORKING.md).
 - Show the affected device for remote edits. Apply only changed values to the intended target. Explain a restart only when a specific change requires it. Test grant loss while editing and a slow response after switching devices.
-- Keep host-owned surfaces functional with no custom assets. In Buddy v0.3.0, optional `buddy-theme.css` beside the manifest supplies a restricted `:root` palette. Supply all seven colors as six-digit RGB values. The footer can use an optional background and proportional body size of 11–14 px. Use the SDK example and test invalid or missing values. Ordinary browser CSS layout rules do not apply.
+- Keep host-owned surfaces functional with no custom assets. In Buddy v0.4.0, optional `buddy-theme.css` beside the manifest supplies a restricted `:root` palette. Supply all seven colors as six-digit RGB values. The footer can use an optional background and proportional body size of 11–16 px. Use the SDK example and test invalid or missing values. Ordinary browser CSS layout rules do not apply.
 
 ## Keep an optional HUD passive
 

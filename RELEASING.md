@@ -1,11 +1,11 @@
 # Verify and release a Buddy plugin
 
-A tested local package, a deployment to a device and a public release are separate operations. Work only within the requested scope. For a first build, stop after the local package and handoff. The examples below target the [Buddy v0.3.0 release contract](https://github.com/buddy-kit/buddy/blob/v0.3.0/docs/Plugin-Releases.md). Check the plugin's actual workflow and SDK pin before using them.
+A tested local package, a deployment to a device and a public release are separate operations. Work only within the requested scope. For a first build, stop after the local package and handoff. The examples below target the [Buddy v0.4.0 release contract](https://github.com/buddy-kit/buddy/blob/v0.4.0/docs/Plugin-Releases.md). Check the plugin's actual workflow and SDK pin before using them.
 
 ## 1. Establish the release inputs
 
 - [ ] Record the source commit, clean working state, dependency lock, target, toolchain, SDK commit and reusable workflow revision. Pin SDK source and workflow independently. Check sibling path capitalization on a case-sensitive filesystem.
-- [ ] Keep the plugin ID stable. Align the plugin version, manifest, executable discovery response and intended release tag. The host and plugin can have different semantic versions. Buddy v0.3.0 uses plugin API 1. Check optional capabilities separately.
+- [ ] Keep the plugin ID stable. Align the plugin version, manifest, executable discovery response and intended release tag. The host and plugin can have different semantic versions. Buddy v0.4.0 uses plugin API 1. Check optional capabilities separately.
 - [ ] Verify public name, author, homepage and description in `plugin.json`. Check true process names against native and Proton launches when using auto-start. Opening a plugin when a game launches is separate from starting its recorder.
 - [ ] Review the license inventory for code, dependencies, fonts, icons, data, optional installers and website demos. Include required notices and license texts. Inspect embedded resources as well as filenames. Resolve unclear rights before distributing. Exclude local caches, game files, captures, paths, credentials and real player data.
 
@@ -27,6 +27,9 @@ A viewer-only platform can ship a valid plugin. Document which targets have live
 - [ ] Keep the ZIP for Plugin Manager even when adding a combined installer. With the optional installer hook, `scripts/build-installer.py --target TARGET --archive ZIP --out DIST` writes an additional target-specific .desktop, .exe or .dmg. Verify the ZIP digest is unchanged. Check the bundled package and installed version against the intended release.
 
 ## 3. Prove upgrade and recovery
+
+- [ ] For an **Always available** Mac, [check signing continuity](https://github.com/buddy-kit/buddy/blob/v0.4.0/README.md#replacing-a-mac-app-bundle) before stopping Buddy. A valid ad hoc signature can still fail this check. On failure, leave the host running and test a compatible plugin-only upgrade.
+- [ ] On a disposable profile, verify the installed executable, active plugin and network worker after upgrade. Keep the existing networking mode, library, identities and custom Steam artwork. Compare the installer’s bundled plugin with the verified catalog ZIP.
 
 Use a disposable host profile and isolated game data. Check which roots honor `BUDDY_DATA_DIR` before launch. Isolate other registry, service, save and configuration paths separately. Never exercise destructive tests against a real library.
 
